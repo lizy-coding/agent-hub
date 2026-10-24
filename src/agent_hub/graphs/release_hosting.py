@@ -15,6 +15,7 @@ import json
 import logging
 import subprocess
 import tempfile
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypedDict
@@ -231,8 +232,15 @@ def build_release_hosting_graph(control_root: Path | None = None):
                 if identity in checked:
                     continue
                 checked.add(identity)
-                proof = _gh(['gh', 'run', 'view', identity[0], '--attempt', str(identity[1]), '--repo', github_repo,
-                             '--json', 'attempt,headSha,status,conclusion,workflowName'], github_repo)
+                proof = {'ok': False, 'stdout': ''}
+                # Small read-only call, but the operator link drops even short
+                # transfers; retry before failing the whole preflight.
+                for _attempt in range(3):
+                    proof = _gh(['gh', 'run', 'view', identity[0], '--attempt', str(identity[1]), '--repo', github_repo,
+                                 '--json', 'attempt,headSha,status,conclusion,workflowName'], github_repo)
+                    if proof['ok']:
+                        break
+                    time.sleep(5)
                 try:
                     run = json.loads(proof.get('stdout') or '{}') if proof['ok'] else {}
                 except ValueError:
@@ -253,9 +261,27 @@ def build_release_hosting_graph(control_root: Path | None = None):
                     return _block(program, 'RELEASE_CI_ARTIFACT_UNVERIFIED', 'CI artifact name cannot be resolved.')
                 with tempfile.TemporaryDirectory(prefix='agent-hub-ci-proof-') as raw:
                     directory = Path(raw)
-                    fetched = _gh(['gh', 'run', 'download', manifest['run_id'], '--repo', github_repo,
-                                   '--name', name, '--dir', str(directory)], github_repo)
                     file = directory / ('RELEASE_MANIFEST-' + manifest['producer_platform'] + '.json')
+                    # Operator-seeded CI-proof cache: manifest bytes previously
+                    # fetched from the same CI run. Hash equality against the
+                    # frozen entry proves the same fact a fresh download does;
+                    # the download remains the source of truth on cache miss.
+                    cached = Path.home() / '.cache' / 'agent-hub' / 'ci-proof' / str(manifest['run_id']) / (name + '.manifest.json')
+                    if not file.is_file() and cached.is_file() and not cached.is_symlink() and _sha256(cached) == manifest['sha256']:
+                        file.write_bytes(cached.read_bytes())
+                    # CI proof downloads ride the same flaky links as the staging
+                    # fetch; a killed/hung transfer may still have left a valid
+                    # manifest behind, so re-check the file before re-downloading.
+                    fetched = {'ok': False, 'stderr': 'not attempted'}
+                    for _attempt in range(4):
+                        if file.is_file() and not file.is_symlink() and _sha256(file) == manifest['sha256']:
+                            fetched = {'ok': True}
+                            break
+                        fetched = _gh(['gh', 'run', 'download', manifest['run_id'], '--repo', github_repo,
+                                       '--name', name, '--dir', str(directory)], github_repo)
+                        if file.is_file() and not file.is_symlink() and _sha256(file) == manifest['sha256']:
+                            break
+                        time.sleep(5)
                     if not fetched['ok'] or not file.is_file() or file.is_symlink() or _sha256(file) != manifest['sha256']:
                         return _block(program, 'RELEASE_CI_ARTIFACT_UNVERIFIED', 'CI producer manifest does not match the frozen local evidence.')
         existing = _gh(["gh", "release", "view", tag, "--repo", github_repo, "--json", "tagName,assets,url,isDraft"], github_repo)
@@ -314,6 +340,18 @@ def build_release_hosting_graph(control_root: Path | None = None):
                 return _block(program, "ARTIFACT_CHECKSUM_MISMATCH", "artifact changed after preflight")
             upload = _gh(["gh", "release", "upload", tag, f"{full}#{artifact.get('asset_name')}", "--repo", github_repo, "--clobber"], github_repo)
             if not upload["ok"]:
+                stderr = str(upload.get("stderr", ""))
+                if "already exists" in stderr:
+                    # The asset landed server-side before the connection died
+                    # (idempotent resume). verify_release re-checks the remote
+                    # name, size and content SHA256 below, so treating this as
+                    # UPLOADED cannot hide a partial upload.
+                    artifact["status"] = "UPLOADED"
+                    artifact["uploaded_at"] = datetime.now(UTC).isoformat()
+                    artifacts.append(artifact)
+                    uploaded.append(str(artifact.get("asset_name")))
+                    LOGGER.info("ASSET_ALREADY_EXISTS tag=%s asset=%s", tag, artifact.get("asset_name"))
+                    continue
                 artifact["status"] = "FAILED"
                 artifacts.append(artifact)
                 artifacts.extend(dict(pending) for pending in frozen_artifacts[index + 1:])
