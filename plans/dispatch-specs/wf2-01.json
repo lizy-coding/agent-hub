@@ -1,0 +1,35 @@
+{
+  "schema_version": "dispatch-spec.v1",
+  "spec_id": "wf2-01-workflow-contract-v2",
+  "tasks": [
+    {
+      "task_id": "wf2-01-workflow-contract-v2",
+      "title": "WF2-01 workflow consumer contract v2",
+      "goal": "工作流消费端第二阶段 WF2-01：让当前声明的能力与受支持结构下的流程定义 v2 成为唯一可执行组合。workflow_session 在连接/提交/重试时按当前声明与能力结构做校验，而不是只在连接时选择 articles.explore v1；文章 runner 在能力与结构匹配时接受当前受支持的 v2 定义，未知能力/结构在产生任何副作用前拒绝；不保留旧版本分发表。同步修正 packages/forge_articles/test/article_workflow_test.dart 中 runner 的接受条件，不能只删除页面侧版本判断。",
+      "repositories": ["flutter_forge"],
+      "allowed_paths_by_repository": {
+        "flutter_forge": [
+          "apps/flutter_forge/lib/modules/ui/workflow_workbench/",
+          "packages/forge_articles/lib/",
+          "packages/forge_articles/test/"
+        ]
+      },
+      "validation_by_repository": {
+        "flutter_forge": [
+          {"check_id": "dart_analyze", "cwd": "apps/flutter_forge"},
+          {"check_id": "dart_analyze", "cwd": "packages/forge_articles"},
+          {"check_id": "flutter_test:test/article_workflow_test.dart", "cwd": "packages/forge_articles"}
+        ]
+      },
+      "depends_on": [],
+      "risk": "MEDIUM",
+      "execution_instructions": [
+        "流程定义版本、能力版本、HTTP 协议与 GenUI 组件目录身份分别判断：定义升级到 v2 不自动要求 articles.fetch 能力或 forge.workflow.v1 协议升级。",
+        "未知能力/结构必须在副作用前拒绝，拒绝信息要可定位到缺失的能力或结构。",
+        "只维护当前声明与执行能力这一个组合；不增加旧版本分发表，也不通过删除所有版本判断来放行任意步骤。",
+        "本轮不改 hub_client.dart、workflow_page.dart 与生成器产物（分别属 WF2-02 与 WF2-05 范围）。",
+        "改动依据：workflow_session.dart 连接时仅选择 articles.explore v1 且参数表单只在连接时初始化；article_workflow_test.dart 将版本 2 列为不支持定义。"
+      ]
+    }
+  ]
+}

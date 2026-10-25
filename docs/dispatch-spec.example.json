@@ -1,0 +1,43 @@
+{
+  "schema_version": "dispatch-spec.v1",
+  "spec_id": "example-doc-polish",
+  "tasks": [
+    {
+      "task_id": "extract-shared-workflow-constants",
+      "title": "Extract duplicated workflow polling constants",
+      "goal": "In apps/flutter_forge/lib/shared/workflows, collect duplicated polling interval and retry constants into one module and update the call sites inside that directory. Do not change any public API signature.",
+      "repositories": ["flutter_forge"],
+      "allowed_paths_by_repository": {
+        "flutter_forge": ["apps/flutter_forge/lib/shared/workflows/"]
+      },
+      "validation_by_repository": {
+        "flutter_forge": [
+          {"check_id": "dart_analyze", "cwd": "apps/flutter_forge"}
+        ]
+      },
+      "depends_on": [],
+      "risk": "LOW",
+      "execution_instructions": [
+        "Keep the existing naming style of the directory.",
+        "If the constants turn out to be single-use, report that instead of extracting."
+      ]
+    },
+    {
+      "task_id": "refresh-workflow-doc-summary",
+      "title": "Refresh the workflow ecosystem doc summary",
+      "goal": "Update docs/WORKFLOW_ECOSYSTEM_FOUNDATION.md so its module summary matches the current shared/workflows implementation. Text only; no code changes.",
+      "repositories": ["flutter_forge"],
+      "allowed_paths_by_repository": {
+        "flutter_forge": ["docs/WORKFLOW_ECOSYSTEM_FOUNDATION.md"]
+      },
+      "validation_by_repository": {
+        "flutter_forge": [
+          {"check_id": "dart_analyze", "cwd": "apps/flutter_forge"}
+        ]
+      },
+      "depends_on": ["extract-shared-workflow-constants"],
+      "risk": "MEDIUM",
+      "execution_instructions": []
+    }
+  ]
+}

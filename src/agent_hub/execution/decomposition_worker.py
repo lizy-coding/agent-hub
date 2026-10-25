@@ -179,10 +179,20 @@ class DecompositionCodeExecutor:
     def _prompt(payload: dict[str, object], worktrees: dict[str, Path]) -> str:
         allowed = payload.get("allowed_paths_by_repository", {})
         places = "; ".join(f"{repo}: {', '.join(allowed.get(repo, []))}" for repo in worktrees) if isinstance(allowed, dict) else ""
-        roles = payload.get("writable_repositories", [])
-        role_text = "; ".join(f"{item.get('repository')}={item.get('role')}" for item in roles if isinstance(item, dict))
         instructions = payload.get("execution_instructions", [])
         instruction_text = " ".join(str(item) for item in instructions) if isinstance(instructions, list) else ""
+        if payload.get("prompt_kind") == "generic":
+            # Generic dispatch lane: same prohibitions, no migration-specific
+            # move semantics.  The executor still stages and snapshots every
+            # worktree, so the Worker only reasons about the declared scope.
+            return ("Frozen dispatch task. Writable isolated repositories: "
+                    + ", ".join(worktrees) + ". Allowed paths: " + places + ". "
+                    + "Task: " + str(payload.get("requirement", "")) + ". Execution instructions: " + instruction_text + ". "
+                    + "Do not commit, push, merge, release, or touch anything outside Allowed paths; do not touch ordinary user worktrees. "
+                    + "Work only inside the isolated repositories listed above. "
+                    + "When the task is complete, verify with `git status --porcelain` that exactly the intended changes are present; do not stop early.")
+        roles = payload.get("writable_repositories", [])
+        role_text = "; ".join(f"{item.get('repository')}={item.get('role')}" for item in roles if isinstance(item, dict))
         return ("Frozen Decomposition MigrationTask. Writable isolated repositories: "
                 + ", ".join(worktrees) + ". Allowed paths: " + places + ". "
                 + "Frozen roles: " + role_text + ". "

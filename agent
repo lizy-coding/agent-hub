@@ -21,7 +21,7 @@ def main() -> int:
         return workflow_main(sys.argv[2:])
     from agent_hub.gateway.refactor_dashboard import DEFAULT_SERVER, DEFAULT_THREAD_ID, status
     parser = argparse.ArgumentParser(description="Agent Hub local LangGraph orchestration CLI.")
-    parser.add_argument("command", choices=("workflow", "sync-plan", "maintenance-test", "agent-context", "refactor-status", "refactor-watch", "refactor-run", "refactor-decide", "decomposition-plan", "decomposition-propose", "decomposition-sync", "decomposition-status", "decomposition-run", "decomposition-decide", "release-plan", "release-status", "release-run", "release-decide"))
+    parser.add_argument("command", choices=("workflow", "sync-plan", "maintenance-test", "agent-context", "refactor-status", "refactor-watch", "refactor-run", "refactor-decide", "decomposition-plan", "decomposition-propose", "decomposition-sync", "decomposition-status", "decomposition-run", "decomposition-decide", "release-plan", "release-status", "release-run", "release-decide", "dispatch-run", "dispatch-status", "dispatch-decide"))
     parser.add_argument("--thread-id")
     parser.add_argument("--server", default=DEFAULT_SERVER)
     parser.add_argument("--verbose", action="store_true")
@@ -29,7 +29,9 @@ def main() -> int:
     parser.add_argument("--choice")
     parser.add_argument("--reason", default="")
     parser.add_argument("--execute", action="store_true", help="Allow decomposition-run to enter real migration execution, or release-run to publish the frozen release.")
-    parser.add_argument("--spec", type=str, help="MigrationTask proposal / release spec JSON file (proposal input only; graph-owned fields are frozen by the graph).")
+    parser.add_argument("--spec", type=str, help="MigrationTask proposal / release spec / dispatch spec JSON file (proposal input only; graph-owned fields are frozen by the graph).")
+    parser.add_argument("--autonomy", choices=("review", "auto-low-risk"), default=None, help="Dispatch autonomy: review parks every task for dispatch-decide; auto-low-risk auto-integrates LOW-risk tasks after all gates pass.")
+    parser.add_argument("--max-concurrent", type=int, default=None, help="Max concurrent sub-agent workers for dispatch-run (1-8).")
     parser.add_argument("--project", help="Registered decomposition project id (default: registry default_project).")
     parser.add_argument("--max-files", type=int, default=64, help="Shared per-project content evidence budget for the whole sync round (1-64).")
     parser.add_argument("--output", type=Path, help="Hub snapshot output for agent-context.")
@@ -104,6 +106,17 @@ def main() -> int:
             parser.error("release-decide requires --decision-id and --choice")
         from agent_hub.gateway import release
         return release.decide(server=args.server, thread_id=args.thread_id, decision_id=args.decision_id, choice=args.choice, reason=args.reason, output=print, project_id=args.project)
+    if args.command in {"dispatch-run", "dispatch-status", "dispatch-decide"}:
+        from agent_hub.gateway import dispatch as dispatch_gateway
+        if args.command == "dispatch-run":
+            if not args.spec:
+                parser.error("dispatch-run requires --spec")
+            return dispatch_gateway.run(server=args.server, thread_id=args.thread_id, spec_path=args.spec, execute=args.execute, autonomy=args.autonomy, max_concurrent=args.max_concurrent, output=print)
+        if args.command == "dispatch-status":
+            return dispatch_gateway.status(server=args.server, thread_id=args.thread_id, output=print)
+        if not args.decision_id or not args.choice:
+            parser.error("dispatch-decide requires --decision-id and --choice")
+        return dispatch_gateway.decide(server=args.server, thread_id=args.thread_id, decision_id=args.decision_id, choice=args.choice, reason=args.reason, output=print)
     try:
         while True:
             print("\033[2J\033[H", end="")

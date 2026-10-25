@@ -166,6 +166,22 @@ attempt 和输出树。必需检查缺失、失败或输出树变化时不得集
 发布完成还要求回读远端产物的大小与 SHA256。具体格式、恢复规则和验证边界
 见 [架构控制进度](docs/reports/ARCHITECTURE_CONTROL-20261002.md)。
 
+### 5.4.2 通用派遣程序（dispatch Graph，PLAN_ONLY）
+
+对**手工声明的 `dispatch-spec.v1`** 执行多子 agent 并发派遣：调度就绪任务（依赖满足）→ 并发派发到共享 Code Worker（每个任务独立 worktree）→ 冻结范围/验证回执/completion 门禁 → 按风险分级集成。Spec 是唯一任务来源，图不生成任务、不调用模型。
+
+```bash
+./agent dispatch-run --spec docs/dispatch-spec.example.json                  # PLAN_ONLY 校验 + 预览
+./agent dispatch-run --spec <spec.json> --execute                            # 默认 review：全部任务挂 dispatch-decide
+./agent dispatch-run --spec <spec.json> --execute --autonomy auto-low-risk   # 仅 LOW 风险且全门通过时自动集成
+./agent dispatch-status                                                      # 渲染派遣程序状态
+./agent dispatch-decide --decision-id <task_id> --choice approve|reject
+```
+
+- 任务契约与 Worker 后端接缝在 `src/agent_hub/agents/`（`contract.py`、`backend.py`）；decomposition 与 dispatch 共享同一派遣桥与执行器。
+- 集成落点是 workspace 运行时 checkout：树必须干净且 HEAD 等于派发时冻结的 base revision，否则任务挂起，Worker diff 保留在 ExecutionStore 作为证据。同仓库任务由 OS 锁串行，异仓库任务真并发（`--max-concurrent`，默认 2、上限 8）。
+- MEDIUM/HIGH 风险任务永远等待人工决策；`auto-low-risk` 必须显式传入。每轮循环受 `MAX_ROUNDS` 硬上限保护。
+
 ### 5.5 安装包发布托管（release_hosting Graph，scene#22 CI/CD）
 
 ```bash

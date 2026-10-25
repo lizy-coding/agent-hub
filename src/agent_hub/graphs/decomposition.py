@@ -9,9 +9,9 @@ import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypedDict
-from urllib.request import Request, urlopen
 
 from langgraph.graph import END, START, StateGraph
+from agent_hub.agents.backend import dispatch_worker
 from agent_hub.projects.adapters import get_adapter
 from agent_hub.projects.decomposition_config import load_decomposition_project
 from agent_hub.execution.control import ControlError, ExecutionStore
@@ -176,20 +176,9 @@ def _worker_change_set(worker: dict[str, object], repository: str) -> list[str]:
 
 
 def _worker(request: dict[str, object], endpoint: str | None) -> dict[str, object]:
-    endpoint = endpoint or os.environ.get("AGENT_HUB_CODE_WORKER_ENDPOINT")
-    if not endpoint:
-        return {"status": "WORKER_DISPATCH_FAILED", "reason": "code_worker_endpoint_unconfigured"}
-    url = endpoint.rstrip("/") + ("" if endpoint.rstrip("/").endswith("/execute") else "/execute")
-    try:
-        call = Request(url, data=json.dumps(request).encode(), headers={"Content-Type": "application/json"}, method="POST")
-        with urlopen(call, timeout=int(os.environ.get("AGENT_HUB_CODEX_TIMEOUT_SECONDS", "1800")) + 60) as response:
-            return json.loads(response.read())
-    except TimeoutError as error:
-        return {"status": "WORKER_DISPATCH_TIMEOUT", "reason": "code_worker_timeout", "detail": str(error)}
-    except (json.JSONDecodeError, ValueError) as error:
-        return {"status": "WORKER_DISPATCH_FAILED", "reason": "code_worker_invalid_response", "detail": str(error)}
-    except OSError as error:
-        return {"status": "WORKER_DISPATCH_FAILED", "reason": "code_worker_unreachable", "detail": str(error)}
+    # Shared worker bridge (agents.backend); the request/result contract is
+    # owned there so every dispatch lane normalizes failures identically.
+    return dispatch_worker(request, endpoint)
 
 
 def _flutter_forge_program(root: Path, project_context: dict[str, object] | None = None) -> dict[str, object]:

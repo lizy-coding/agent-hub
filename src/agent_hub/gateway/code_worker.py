@@ -22,7 +22,7 @@ class CodeWorkerHandler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError("request must be an object")
-            if payload.get("execution_kind") in {"decomposition_migration", "development"}:
+            if payload.get("execution_kind") in {"decomposition_migration", "development", "generic_task"}:
                 result = DecompositionCodeExecutor().execute(payload)
             else:
                 result = {"status": "WORKER_CONTROL_REJECTED", "reason": "EXECUTION_CONTRACT_REQUIRED", "task_id": payload.get("task_id", "")}

@@ -20,6 +20,13 @@
 - BoundaryLens 是 executable-only CLI；IDE adapter 通过 JSON/SARIF 使用能力，不复制 detector 或规则注册表。其初始托管为只读 PLAN_ONLY，执行迁移需要另外冻结精确范围。
 - 未经当前任务授权，不提交、推送、合并或发布。Release 必须经 `release-plan` 与 `release-run --execute`；核对远端大小及 SHA256 后才报告完成。
 
+## 通用派遣车道
+
+- `dispatch` 图只执行手工声明的 `dispatch-spec.v1`（`src/agent_hub/agents/contract.py` 校验）；不生成任务、不调用模型，也不替代 decomposition 的迁移契约。任务契约与 Worker 桥共享于 `src/agent_hub/agents/`。
+- `dispatch-run` 无 `--execute` 是 PLAN_ONLY；`--autonomy auto-low-risk` 仅自动集成 LOW 风险且全门通过的任务，MEDIUM/HIGH 必须经 `dispatch-decide`。集成写运行时 checkout，依赖干净树与派发时冻结的 HEAD。
+- 派遣代码验证运行 `./agent maintenance-test --profile execution`；桥或 executor 共享层变化必须同时运行 `tests.test_decomposition`，证明现有车道行为未变。
+- 定位与冻结以 [ADR-0004](docs/adr/0004-controlled-agent-workbench-positioning.md) 为准：不再新增领域图，新工作以 `dispatch-spec.v1` 声明；decomposition 的 Forge 封板序列已冻结，解冻需要新的显式决策。
+
 ## 单用户工作流维护
 
 - `learning_workflows` 是单用户本机业务控制面，与工程迁移/发布 Graph 分开；改动前读取 `src/agent_hub/learning_workflows/AGENTS.md` 和 `docs/learning-workflows.md`。
