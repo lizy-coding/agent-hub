@@ -81,7 +81,7 @@
         "tag_prefix": "v",
         "artifact_root": "release",
         "platforms": [
-          "macos-x64",
+          "macos-arm64",
           "windows-x64",
           "android-arm64",
           "web"
@@ -89,8 +89,8 @@
         "android_target_platform": "android-arm64",
         "android_abi": "arm64-v8a",
         "build_matrix": {
-          "macos-x64": {
-            "runner": "macos-15-intel",
+          "macos-arm64": {
+            "runner": "macos-26",
             "working_directory": "apps/flutter_forge",
             "commands": [
               "flutter build macos --release"
@@ -102,11 +102,11 @@
               "hdiutil verify <dmg>"
             ],
             "artifacts": [
-              "verified-release/FlutterForge-<version>-macos-x64.dmg"
+              "verified-release/FlutterForge-<version>-macos-arm64.dmg"
             ],
             "code_signed": false,
             "notarized": false,
-            "architecture": "x64",
+            "architecture": "arm64",
             "signing": "unsigned"
           },
           "windows-x64": {
@@ -160,7 +160,7 @@
           "quality_job": "quality",
           "staging_step": "Stage verified platform artifacts",
           "platform_labels": {
-            "macos-x64": "macos",
+            "macos-arm64": "macos",
             "windows-x64": "windows",
             "android-arm64": "android",
             "web": "web"

@@ -1,5 +1,7 @@
 # Current bounded Agent context — 2026-10-02
 
+> 2026-10-25 更新：当前注册项目为 `flutter-forge`（别名 `forge`）、`gcode-core`、`boundarylens`（别名 `flutterguard`，2026-10-24 由 FlutterGuard 更名）。下文为 2026-10-02 快照，项目名与身份以 `workspace/projects.json` 为准。
+
 Registered projects: `flutter-forge` (alias `forge`), `gcode-core`, and `flutterguard`. Run `./agent agent-context --max-files 24` to use the existing context/capability graphs with explicit paths. The scoped snapshot is `workspace/agent-context.json`; it preserves unknowns and never represents full-registry refresh or runtime acceptance.
 
 The current run selected 59 files (24 Forge, 11 gcode-core, 24 FlutterGuard). Forge owns its split generator, app/theme shell and shared popup/table contracts; gcode-core owns its GPU-only package and records matching-version maintainer confirmation separately from historical reports; FlutterGuard is a read-only executable CLI project with an independent IDE adapter boundary.

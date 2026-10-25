@@ -3,9 +3,7 @@
   "allowed_paths": [
     "../../langGraph"
   ],
-  "excluded_paths": [
-    "../../langGraph/flutter_study__agent_p7_gcode"
-  ],
+  "excluded_paths": [],
   "registry_path": "../../workspace-bootstrap.json",
   "registry_storage_path": "registry.json",
   "runtime": {
