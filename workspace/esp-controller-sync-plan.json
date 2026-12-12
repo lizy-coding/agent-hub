@@ -1,0 +1,3212 @@
+{
+  "schema_version": "sync-plan.v1",
+  "generated_at": "2026-10-27T07:51:16.601759+00:00",
+  "mode": "PLAN_ONLY",
+  "acceptance": false,
+  "allowed_operations": [],
+  "allowed_paths_by_repository": {},
+  "execution_authority": "FROZEN_PROPOSAL_REQUIRED",
+  "read_only_business_repositories": true,
+  "no_walk": true,
+  "registry_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "projects": [
+      {
+        "project_id": "gcode-core",
+        "adapter": "gcode_core",
+        "primary_repository_id": "gcode_core",
+        "repository_path": "/Users/forest/code/langGraph/gcode_core",
+        "writable": true
+      },
+      {
+        "project_id": "flutter-forge",
+        "adapter": "flutter_forge",
+        "primary_repository_id": "flutter_forge",
+        "repository_path": "/Users/forest/code/langGraph/flutter_forge",
+        "writable": true
+      },
+      {
+        "project_id": "boundarylens",
+        "adapter": "generic",
+        "primary_repository_id": "boundarylens",
+        "repository_path": "/Users/forest/code/boundarylens",
+        "writable": false
+      },
+      {
+        "project_id": "esp-controller",
+        "adapter": "generic",
+        "primary_repository_id": "esp-controller",
+        "repository_path": "/Users/forest/code/langGraph/esp_hi_controller",
+        "writable": false
+      }
+    ],
+    "source_discovery_performed": false
+  },
+  "errors": [],
+  "projects": [
+    {
+      "project_id": "esp-controller",
+      "repository_id": "esp-controller",
+      "repository_root": "/Users/forest/code/langGraph/esp_hi_controller",
+      "adapter": "generic",
+      "status": "BLOCKED",
+      "source_sha": null,
+      "branch": null,
+      "manifest_versions": [
+        {
+          "manifest": "pubspec.yaml",
+          "name": "esp_hi_controller",
+          "version": "0.1.0+1"
+        }
+      ],
+      "primary_manifest": "pubspec.yaml",
+      "project_inventory": {
+        "schema_version": "project-inventory.v1",
+        "version": "0.1.0+1",
+        "version_source": "pubspec.yaml",
+        "primary_manifest": "pubspec.yaml",
+        "manifest_versions": [
+          {
+            "manifest": "pubspec.yaml",
+            "name": "esp_hi_controller",
+            "version": "0.1.0+1"
+          }
+        ],
+        "unknowns": [],
+        "capabilities": [],
+        "package_candidates": [
+          {
+            "package_id": ".",
+            "target_path": ".",
+            "package_type": "MANIFEST_DECLARED",
+            "package_name": "esp_hi_controller",
+            "version": "0.1.0+1",
+            "dependencies": [
+              "cupertino_icons",
+              "flutter",
+              "http",
+              "record"
+            ],
+            "dependency_specs": {
+              "flutter": {
+                "sdk": "flutter"
+              },
+              "cupertino_icons": "^1.0.8",
+              "http": "^1.6.0",
+              "record": "^7.1.2"
+            },
+            "owned_capabilities": [],
+            "evidence": [
+              "pubspec.yaml"
+            ]
+          }
+        ],
+        "target_dependency_graph": {
+          "nodes": [
+            "."
+          ],
+          "edges": [],
+          "cycles": []
+        },
+        "acceptance": false,
+        "allowed_paths_by_repository": {},
+        "execution_authority": "FROZEN_PROPOSAL_REQUIRED",
+        "files": [
+          {
+            "path": "AGENTS.md",
+            "sha256": "970d44461f3d5bcfbaac2610bf460ed76274d99623de4a9d7ea9db2138c35c79"
+          },
+          {
+            "path": "CONTEXT.md",
+            "sha256": "381a35b2301cd396e2ecbee904e99629cf4589b45c0e97586983bdb80862b872"
+          },
+          {
+            "path": "PROJECT_MAP.json",
+            "sha256": "de646d7c73833ae18f279dd0067afc6efe13c7bbb2980818e84b9714318660d9"
+          },
+          {
+            "path": "README.md",
+            "sha256": "dea83e3273cf8872dee1c57c4bee821571e0c7a333fb8ceac543725e8f08a9b4"
+          },
+          {
+            "path": "docs/ACCEPTANCE.md",
+            "sha256": "2acbfcf17def47924ed2b220eac3c5064f9d245c29ccac4a722461f5e1fcfea1"
+          },
+          {
+            "path": "docs/ARCHITECTURE.md",
+            "sha256": "5e83e3b565270245189dec5727da21f58a953b2600d29163285e20e1a9c6497c"
+          },
+          {
+            "path": "docs/DEVELOPMENT.md",
+            "sha256": "13d3d2dbd845e3cd8a4d95b44393240ff730d7c5a82b4b97ec6e690e2cf3a975"
+          },
+          {
+            "path": "docs/DEVICE_INTAKE.md",
+            "sha256": "85bec907705963245f25889ce0304c8ece06c363bdd4d5a1655d8db82c830796"
+          },
+          {
+            "path": "docs/PROTOCOL.md",
+            "sha256": "aec514656ddb442bffb6fb48605093c49a193c21e45061e8ed42dd84bd966476"
+          },
+          {
+            "path": "docs/VALIDATION.md",
+            "sha256": "e6c629599ef94e922a0da21d570ae1f23b46a65e758be6a788f577e0282d73e8"
+          },
+          {
+            "path": "lib/data/repositories/robot_repository.dart",
+            "sha256": "7206a3adf4dd9c28746274f89ad58e1aa078949caba95078b4f49f024212f644"
+          },
+          {
+            "path": "lib/data/services/audio_capture.dart",
+            "sha256": "f4706feb0d8d72da6fde12d7870151b954ddc9484bcd7d201b0836d6907f6e32"
+          },
+          {
+            "path": "lib/data/services/robot_client.dart",
+            "sha256": "c786691218fc6465628d901989cf28352ac850a41a3e05f498b2064d48d003bb"
+          },
+          {
+            "path": "lib/data/services/voice_client.dart",
+            "sha256": "2dc308c396727bccaa201799696b42032713fe015c738a9b5bdd239c3dd594b7"
+          },
+          {
+            "path": "lib/domain/models.dart",
+            "sha256": "2da5c129f08e454406c680a48d4be3f280c4fb666dfd3dd7ec8f40385076fa4d"
+          },
+          {
+            "path": "lib/main.dart",
+            "sha256": "19f36124a80eb981d67ce4e3ee8aa55fa982879bfc8a3502fc7dad47c9955dd8"
+          },
+          {
+            "path": "lib/ui/controller.dart",
+            "sha256": "61c348e5545d2433434e2812a3905f7bccc108334a44a656ca6ee4c87401e91e"
+          },
+          {
+            "path": "lib/ui/dashboard.dart",
+            "sha256": "8db41db1ca9040642d328610e38516c175d344fd0d66c4403b99275536e3c1f0"
+          },
+          {
+            "path": "pubspec.lock",
+            "sha256": "01fd29d98447375529b8f6a9680dfa953df1466015b0f2d0883d159d841be6a5"
+          },
+          {
+            "path": "pubspec.yaml",
+            "sha256": "f9907d5d71fc55ad98d69ad1d716effd0f3b57ef5c3a89b93c91b8f2ad771eca"
+          },
+          {
+            "path": "test/data/protocol_test.dart",
+            "sha256": "66afba4adb47d22867b18755566742d66292ad9bf1b5b3016b90eb1d9c838f0c"
+          },
+          {
+            "path": "test/ui/controller_test.dart",
+            "sha256": "419a3173b5d3fa90d450f1e77dbcb37b73592a4ba39b290f968c1c489351818d"
+          },
+          {
+            "path": "test/ui/dashboard_test.dart",
+            "sha256": "550510e8d64d72f50206f6b5437f06a3d2a0ed14d5b004dcd0d74e1ae7788eef"
+          },
+          {
+            "path": "tool/mock_server.py",
+            "sha256": "921d3a1499d77eda0ad551d03e0fee82735ba7723c2015844d3e3a21872a4d6b"
+          }
+        ]
+      },
+      "version": "0.1.0+1",
+      "version_source": "pubspec.yaml",
+      "dependency_pins": [],
+      "content_state": "CURRENT_WORKTREE",
+      "acceptance": false,
+      "workspace_dirty_paths": [],
+      "worktree_dirty_paths": [],
+      "index_dirty_paths": [],
+      "untracked_inventory": "NOT_SCANNED_ONLY_EXPLICIT_FILES_CLASSIFIED",
+      "recent_commit_limit": 6,
+      "recent_changed_paths": [],
+      "selected_files": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "970d44461f3d5bcfbaac2610bf460ed76274d99623de4a9d7ea9db2138c35c79",
+          "origins": [
+            "ancestor_rule"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "pubspec.yaml",
+          "sha256": "f9907d5d71fc55ad98d69ad1d716effd0f3b57ef5c3a89b93c91b8f2ad771eca",
+          "origins": [
+            "required"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "README.md",
+          "sha256": "dea83e3273cf8872dee1c57c4bee821571e0c7a333fb8ceac543725e8f08a9b4",
+          "origins": [
+            "required"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "CONTEXT.md",
+          "sha256": "381a35b2301cd396e2ecbee904e99629cf4589b45c0e97586983bdb80862b872",
+          "origins": [
+            "required"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "PROJECT_MAP.json",
+          "sha256": "de646d7c73833ae18f279dd0067afc6efe13c7bbb2980818e84b9714318660d9",
+          "origins": [
+            "required"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "sha256": "5e83e3b565270245189dec5727da21f58a953b2600d29163285e20e1a9c6497c",
+          "origins": [
+            "required"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "docs/PROTOCOL.md",
+          "sha256": "aec514656ddb442bffb6fb48605093c49a193c21e45061e8ed42dd84bd966476",
+          "origins": [
+            "required"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "pubspec.lock",
+          "sha256": "01fd29d98447375529b8f6a9680dfa953df1466015b0f2d0883d159d841be6a5",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "docs/DEVELOPMENT.md",
+          "sha256": "13d3d2dbd845e3cd8a4d95b44393240ff730d7c5a82b4b97ec6e690e2cf3a975",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "docs/DEVICE_INTAKE.md",
+          "sha256": "85bec907705963245f25889ce0304c8ece06c363bdd4d5a1655d8db82c830796",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "docs/ACCEPTANCE.md",
+          "sha256": "2acbfcf17def47924ed2b220eac3c5064f9d245c29ccac4a722461f5e1fcfea1",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "docs/VALIDATION.md",
+          "sha256": "e6c629599ef94e922a0da21d570ae1f23b46a65e758be6a788f577e0282d73e8",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/main.dart",
+          "sha256": "19f36124a80eb981d67ce4e3ee8aa55fa982879bfc8a3502fc7dad47c9955dd8",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/domain/models.dart",
+          "sha256": "2da5c129f08e454406c680a48d4be3f280c4fb666dfd3dd7ec8f40385076fa4d",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/data/repositories/robot_repository.dart",
+          "sha256": "7206a3adf4dd9c28746274f89ad58e1aa078949caba95078b4f49f024212f644",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/data/services/robot_client.dart",
+          "sha256": "c786691218fc6465628d901989cf28352ac850a41a3e05f498b2064d48d003bb",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/data/services/voice_client.dart",
+          "sha256": "2dc308c396727bccaa201799696b42032713fe015c738a9b5bdd239c3dd594b7",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/data/services/audio_capture.dart",
+          "sha256": "f4706feb0d8d72da6fde12d7870151b954ddc9484bcd7d201b0836d6907f6e32",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/ui/controller.dart",
+          "sha256": "61c348e5545d2433434e2812a3905f7bccc108334a44a656ca6ee4c87401e91e",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "lib/ui/dashboard.dart",
+          "sha256": "8db41db1ca9040642d328610e38516c175d344fd0d66c4403b99275536e3c1f0",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "test/data/protocol_test.dart",
+          "sha256": "66afba4adb47d22867b18755566742d66292ad9bf1b5b3016b90eb1d9c838f0c",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "test/ui/controller_test.dart",
+          "sha256": "419a3173b5d3fa90d450f1e77dbcb37b73592a4ba39b290f968c1c489351818d",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "test/ui/dashboard_test.dart",
+          "sha256": "550510e8d64d72f50206f6b5437f06a3d2a0ed14d5b004dcd0d74e1ae7788eef",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        },
+        {
+          "path": "tool/mock_server.py",
+          "sha256": "921d3a1499d77eda0ad551d03e0fee82735ba7723c2015844d3e3a21872a4d6b",
+          "origins": [
+            "seed"
+          ],
+          "content_state": "CURRENT_WORKTREE",
+          "dirty_tracked": false,
+          "tracked": null
+        }
+      ],
+      "ignored_candidates": [],
+      "unknowns": [
+        "GIT_SOURCE_SHA_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "GIT_BRANCH_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "GIT_RECENT_PATHS_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "GIT_WORKTREE_PATHS_UNAVAILABLE: warning: Not a git repository. Use --no-index to compare two paths outside a working tree\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u                    generate patch\n    -U, --unified[=<n>]   generate diffs with <n> lines context\n    -W, --[no-]function-context\n                          generate diffs with <n> lines context\n    --raw                 generate the diff in raw format\n    --patch-with-raw      synonym for '-p --raw'\n    --patch-with-stat     synonym for '-p --stat'\n    --numstat             machine friendly --stat\n    --shortstat           output only the last line of --stat\n    -X, --dirstat[=<param1>,<param2>...]\n                          output the distribution of relative amount of changes for each sub-directory\n    --cumulative          synonym for --dirstat=cumulative\n    --dirstat-by-file[=<param1>,<param2>...]\n                          synonym for --dirstat=files,<param1>,<param2>...\n    --check               warn if changes introduce conflict markers or whitespace errors\n    --summary             condensed summary such as creations, renames and mode changes\n    --name-only           show only names of changed files\n    --name-status         show only names and status of changed files\n    --stat[=<width>[,<name-width>[,<count>]]]\n                          generate diffstat\n    --stat-width <width>  generate diffstat with a given width\n    --stat-name-width <width>\n                          generate diffstat with a given name width\n    --stat-graph-width <width>\n                          generate diffstat with a given graph width\n    --stat-count <count>  generate diffstat with limited lines\n    --[no-]compact-summary\n                          generate compact summary in diffstat\n    --binary              output a binary diff that can be applied\n    --[no-]full-index     show full pre- and post-image object names on the \"index\" lines\n    --[no-]color[=<when>] show colored diff\n    --ws-error-highlight <kind>\n                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff\n    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat\n    --[no-]abbrev[=<n>]   use <n> digits to display object names\n    --src-prefix <prefix> show the given source prefix instead of \"a/\"\n    --dst-prefix <prefix> show the given destination prefix instead of \"b/\"\n    --line-prefix <prefix>\n                          prepend an additional prefix to every line of output\n    --no-prefix           do not show any source or destination prefix\n    --default-prefix      use default prefixes a/ and b/\n    --inter-hunk-context <n>\n                          show context between diff hunks up to the specified number of lines\n    --output-indicator-new <char>\n                          specify the character to indicate a new line instead of '+'\n    --output-indicator-old <char>\n                          specify the character to indicate an old line instead of '-'\n    --output-indicator-context <char>\n                          specify the character to indicate a context instead of ' '\n\nDiff rename options\n    -B, --break-rewrites[=<n>[/<m>]]\n                          break complete rewrite changes into pairs of delete and create\n    -M, --find-renames[=<n>]\n                          detect renames\n    -D, --irreversible-delete\n                          omit the preimage for deletes\n    -C, --find-copies[=<n>]\n                          detect copies\n    --[no-]find-copies-harder\n                          use unmodified files as source to find copies\n    --no-renames          disable rename detection\n    --[no-]rename-empty   use empty blobs as rename source\n    --[no-]follow         continue listing the history of a file beyond renames\n    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit\n\nDiff algorithm options\n    --minimal             produce the smallest possible diff\n    -w, --ignore-all-space\n                          ignore whitespace when comparing lines\n    -b, --ignore-space-change\n                          ignore changes in amount of whitespace\n    --ignore-space-at-eol ignore changes in whitespace at EOL\n    --ignore-cr-at-eol    ignore carrier-return at the end of line\n    --ignore-blank-lines  ignore changes whose lines are all blank\n    -I, --[no-]ignore-matching-lines <regex>\n                          ignore changes whose all lines match <regex>\n    --[no-]indent-heuristic\n                          heuristic to shift diff hunk boundaries for easy reading\n    --patience            generate diff using the \"patience diff\" algorithm\n    --histogram           generate diff using the \"histogram diff\" algorithm\n    --diff-algorithm <algorithm>\n                          choose a diff algorithm\n    --anchored <text>     generate diff using the \"anchored diff\" algorithm\n    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words\n    --word-diff-regex <regex>\n                          use <regex> to decide what a word is\n    --color-words[=<regex>]\n                          equivalent to --word-diff=color --word-diff-regex=<regex>\n    --[no-]color-moved[=<mode>]\n                          moved lines of code are colored differently\n    --[no-]color-moved-ws <mode>\n                          how white spaces are ignored in --color-moved\n\nOther diff options\n    --[no-]relative[=<prefix>]\n                          when run from subdir, exclude changes outside and show relative paths\n    -a, --[no-]text       treat all files as text\n    -R                    swap two inputs, reverse the diff\n    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise\n    --[no-]quiet          disable all output of the program\n    --[no-]ext-diff       allow an external diff helper to be executed\n    --[no-]textconv       run external text conversion filters when comparing binary files\n    --ignore-submodules[=<when>]\n                          ignore changes to submodules in the diff generation\n    --submodule[=<format>]\n                          specify how differences in submodules are shown\n    --ita-invisible-in-index\n                          hide 'git add -N' entries from the index\n    --ita-visible-in-index\n                          treat 'git add -N' entries as real in the index\n    -S <string>           look for differences that change the number of occurrences of the specified string\n    -G <regex>            look for differences that change the number of occurrences of the specified regex\n    --pickaxe-all         show all changes in the changeset with -S or -G\n    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression\n    -O <file>             control the order in which files appear in the output\n    --rotate-to <path>    show the change in the specified path first\n    --skip-to <path>      skip the output to the specified path\n    --find-object <object-id>\n                          look for differences that change the number of occurrences of the specified object\n    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]\n                          select files by diff type\n    --max-depth <depth>   maximum tree depth to recurse\n    --output <file>       output to a specific file",
+        "GIT_INDEX_PATHS_UNAVAILABLE: error: unknown option `cached'\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u                    generate patch\n    -U, --unified[=<n>]   generate diffs with <n> lines context\n    -W, --[no-]function-context\n                          generate diffs with <n> lines context\n    --raw                 generate the diff in raw format\n    --patch-with-raw      synonym for '-p --raw'\n    --patch-with-stat     synonym for '-p --stat'\n    --numstat             machine friendly --stat\n    --shortstat           output only the last line of --stat\n    -X, --dirstat[=<param1>,<param2>...]\n                          output the distribution of relative amount of changes for each sub-directory\n    --cumulative          synonym for --dirstat=cumulative\n    --dirstat-by-file[=<param1>,<param2>...]\n                          synonym for --dirstat=files,<param1>,<param2>...\n    --check               warn if changes introduce conflict markers or whitespace errors\n    --summary             condensed summary such as creations, renames and mode changes\n    --name-only           show only names of changed files\n    --name-status         show only names and status of changed files\n    --stat[=<width>[,<name-width>[,<count>]]]\n                          generate diffstat\n    --stat-width <width>  generate diffstat with a given width\n    --stat-name-width <width>\n                          generate diffstat with a given name width\n    --stat-graph-width <width>\n                          generate diffstat with a given graph width\n    --stat-count <count>  generate diffstat with limited lines\n    --[no-]compact-summary\n                          generate compact summary in diffstat\n    --binary              output a binary diff that can be applied\n    --[no-]full-index     show full pre- and post-image object names on the \"index\" lines\n    --[no-]color[=<when>] show colored diff\n    --ws-error-highlight <kind>\n                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff\n    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat\n    --[no-]abbrev[=<n>]   use <n> digits to display object names\n    --src-prefix <prefix> show the given source prefix instead of \"a/\"\n    --dst-prefix <prefix> show the given destination prefix instead of \"b/\"\n    --line-prefix <prefix>\n                          prepend an additional prefix to every line of output\n    --no-prefix           do not show any source or destination prefix\n    --default-prefix      use default prefixes a/ and b/\n    --inter-hunk-context <n>\n                          show context between diff hunks up to the specified number of lines\n    --output-indicator-new <char>\n                          specify the character to indicate a new line instead of '+'\n    --output-indicator-old <char>\n                          specify the character to indicate an old line instead of '-'\n    --output-indicator-context <char>\n                          specify the character to indicate a context instead of ' '\n\nDiff rename options\n    -B, --break-rewrites[=<n>[/<m>]]\n                          break complete rewrite changes into pairs of delete and create\n    -M, --find-renames[=<n>]\n                          detect renames\n    -D, --irreversible-delete\n                          omit the preimage for deletes\n    -C, --find-copies[=<n>]\n                          detect copies\n    --[no-]find-copies-harder\n                          use unmodified files as source to find copies\n    --no-renames          disable rename detection\n    --[no-]rename-empty   use empty blobs as rename source\n    --[no-]follow         continue listing the history of a file beyond renames\n    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit\n\nDiff algorithm options\n    --minimal             produce the smallest possible diff\n    -w, --ignore-all-space\n                          ignore whitespace when comparing lines\n    -b, --ignore-space-change\n                          ignore changes in amount of whitespace\n    --ignore-space-at-eol ignore changes in whitespace at EOL\n    --ignore-cr-at-eol    ignore carrier-return at the end of line\n    --ignore-blank-lines  ignore changes whose lines are all blank\n    -I, --[no-]ignore-matching-lines <regex>\n                          ignore changes whose all lines match <regex>\n    --[no-]indent-heuristic\n                          heuristic to shift diff hunk boundaries for easy reading\n    --patience            generate diff using the \"patience diff\" algorithm\n    --histogram           generate diff using the \"histogram diff\" algorithm\n    --diff-algorithm <algorithm>\n                          choose a diff algorithm\n    --anchored <text>     generate diff using the \"anchored diff\" algorithm\n    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words\n    --word-diff-regex <regex>\n                          use <regex> to decide what a word is\n    --color-words[=<regex>]\n                          equivalent to --word-diff=color --word-diff-regex=<regex>\n    --[no-]color-moved[=<mode>]\n                          moved lines of code are colored differently\n    --[no-]color-moved-ws <mode>\n                          how white spaces are ignored in --color-moved\n\nOther diff options\n    --[no-]relative[=<prefix>]\n                          when run from subdir, exclude changes outside and show relative paths\n    -a, --[no-]text       treat all files as text\n    -R                    swap two inputs, reverse the diff\n    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise\n    --[no-]quiet          disable all output of the program\n    --[no-]ext-diff       allow an external diff helper to be executed\n    --[no-]textconv       run external text conversion filters when comparing binary files\n    --ignore-submodules[=<when>]\n                          ignore changes to submodules in the diff generation\n    --submodule[=<format>]\n                          specify how differences in submodules are shown\n    --ita-invisible-in-index\n                          hide 'git add -N' entries from the index\n    --ita-visible-in-index\n                          treat 'git add -N' entries as real in the index\n    -S <string>           look for differences that change the number of occurrences of the specified string\n    -G <regex>            look for differences that change the number of occurrences of the specified regex\n    --pickaxe-all         show all changes in the changeset with -S or -G\n    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression\n    -O <file>             control the order in which files appear in the output\n    --rotate-to <path>    show the change in the specified path first\n    --skip-to <path>      skip the output to the specified path\n    --find-object <object-id>\n                          look for differences that change the number of occurrences of the specified object\n    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]\n                          select files by diff type\n    --max-depth <depth>   maximum tree depth to recurse\n    --output <file>       output to a specific file",
+        "GIT_TRACKED_STATE_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "SOURCE_CHANGED_DURING_CAPTURE: HEAD",
+        "TARGET_REGISTRY_METADATA_MISSING: using one explicit root unit"
+      ],
+      "registry_metadata_mode": "EXPLICIT_ROOT_FALLBACK",
+      "registry_metadata_freshness": "bounded_fallback",
+      "requirement": null,
+      "evidence_mode": "FROZEN_SOURCE_TEXTS",
+      "source_snapshot_id": "4e2e33e09164a5906d785f784742b747fdf60a5241ee7bee5ecbbde1ffb532e7",
+      "scope": {
+        "repositories": [
+          "esp-controller"
+        ],
+        "development_units": [
+          "esp-controller:."
+        ]
+      },
+      "metrics": {
+        "candidate_files": 24,
+        "rule_candidates": 1,
+        "inspected_files": 24,
+        "selected_files": 24,
+        "max_files": 32,
+        "no_walk": true,
+        "source_discovery_performed": false,
+        "candidate_probe_limit": 128
+      },
+      "context_package": {
+        "request": {
+          "requirement": "esp-controller agent contracts independent_robot_controller_baseline_no_forge_integration public interface release parser controller widget",
+          "optional_target_repository": "esp-controller",
+          "candidate_paths": [
+            "AGENTS.md",
+            "pubspec.yaml",
+            "README.md",
+            "CONTEXT.md",
+            "PROJECT_MAP.json",
+            "docs/ARCHITECTURE.md",
+            "docs/PROTOCOL.md",
+            "pubspec.lock",
+            "docs/DEVELOPMENT.md",
+            "docs/DEVICE_INTAKE.md",
+            "docs/ACCEPTANCE.md",
+            "docs/VALIDATION.md",
+            "lib/main.dart",
+            "lib/domain/models.dart",
+            "lib/data/repositories/robot_repository.dart",
+            "lib/data/services/robot_client.dart",
+            "lib/data/services/voice_client.dart",
+            "lib/data/services/audio_capture.dart",
+            "lib/ui/controller.dart",
+            "lib/ui/dashboard.dart",
+            "test/data/protocol_test.dart",
+            "test/ui/controller_test.dart",
+            "test/ui/dashboard_test.dart",
+            "tool/mock_server.py"
+          ]
+        },
+        "scope": {
+          "repositories": [
+            "esp-controller"
+          ],
+          "development_units": [
+            "esp-controller:."
+          ]
+        },
+        "candidates": [
+          {
+            "id": "esp-controller:.",
+            "classification": "context_only",
+            "confidence": "MEDIUM",
+            "reasons": [
+              "explicit bounded file intake"
+            ],
+            "evidence_refs": [
+              "AGENTS.md",
+              "AGENTS.md:1",
+              "AGENTS.md:3",
+              "AGENTS.md:11",
+              "pubspec.yaml",
+              "pubspec.yaml:1",
+              "pubspec.yaml:2",
+              "README.md",
+              "README.md:1",
+              "README.md:3",
+              "README.md:5",
+              "README.md:15",
+              "CONTEXT.md",
+              "CONTEXT.md:7",
+              "PROJECT_MAP.json",
+              "PROJECT_MAP.json:2",
+              "PROJECT_MAP.json:6",
+              "PROJECT_MAP.json:7",
+              "PROJECT_MAP.json:10",
+              "docs/ARCHITECTURE.md",
+              "docs/ARCHITECTURE.md:8",
+              "docs/ARCHITECTURE.md:17",
+              "docs/ARCHITECTURE.md:20",
+              "docs/ARCHITECTURE.md:24",
+              "docs/PROTOCOL.md",
+              "docs/PROTOCOL.md:3",
+              "docs/PROTOCOL.md:5",
+              "docs/PROTOCOL.md:7",
+              "pubspec.lock",
+              "pubspec.lock:91",
+              "pubspec.lock:94",
+              "pubspec.lock:163",
+              "pubspec.lock:166",
+              "docs/DEVELOPMENT.md",
+              "docs/DEVELOPMENT.md:29",
+              "docs/DEVELOPMENT.md:33",
+              "docs/DEVELOPMENT.md:37",
+              "docs/DEVICE_INTAKE.md",
+              "docs/DEVICE_INTAKE.md:1",
+              "docs/DEVICE_INTAKE.md:28",
+              "docs/ACCEPTANCE.md",
+              "docs/ACCEPTANCE.md:10",
+              "docs/ACCEPTANCE.md:36",
+              "docs/ACCEPTANCE.md:40",
+              "docs/ACCEPTANCE.md:46",
+              "docs/VALIDATION.md",
+              "docs/VALIDATION.md:8",
+              "docs/VALIDATION.md:15",
+              "docs/VALIDATION.md:19",
+              "lib/main.dart",
+              "lib/main.dart:4",
+              "lib/main.dart:6",
+              "lib/main.dart:8",
+              "lib/main.dart:11",
+              "lib/domain/models.dart",
+              "lib/domain/models.dart:9",
+              "lib/domain/models.dart:18",
+              "lib/data/repositories/robot_repository.dart",
+              "lib/data/repositories/robot_repository.dart:2",
+              "lib/data/repositories/robot_repository.dart:5",
+              "lib/data/repositories/robot_repository.dart:6",
+              "lib/data/repositories/robot_repository.dart:7",
+              "lib/data/services/robot_client.dart",
+              "lib/data/services/robot_client.dart:7",
+              "lib/data/services/robot_client.dart:9",
+              "lib/data/services/robot_client.dart:12",
+              "lib/data/services/robot_client.dart:13",
+              "lib/data/services/voice_client.dart",
+              "lib/data/services/voice_client.dart:7",
+              "lib/data/services/voice_client.dart:11",
+              "lib/data/services/voice_client.dart:25",
+              "lib/data/services/voice_client.dart:50",
+              "lib/data/services/audio_capture.dart",
+              "lib/data/services/audio_capture.dart:8",
+              "lib/ui/controller.dart",
+              "lib/ui/controller.dart:5",
+              "lib/ui/controller.dart:9",
+              "lib/ui/controller.dart:10",
+              "lib/ui/controller.dart:17",
+              "lib/ui/dashboard.dart",
+              "lib/ui/dashboard.dart:7",
+              "lib/ui/dashboard.dart:9",
+              "lib/ui/dashboard.dart:10",
+              "lib/ui/dashboard.dart:11",
+              "test/data/protocol_test.dart",
+              "test/data/protocol_test.dart:5",
+              "test/data/protocol_test.dart:6",
+              "test/data/protocol_test.dart:7",
+              "test/data/protocol_test.dart:8",
+              "test/ui/controller_test.dart",
+              "test/ui/controller_test.dart:5",
+              "test/ui/controller_test.dart:6",
+              "test/ui/controller_test.dart:7",
+              "test/ui/controller_test.dart:8",
+              "test/ui/dashboard_test.dart",
+              "test/ui/dashboard_test.dart:3",
+              "test/ui/dashboard_test.dart:4",
+              "test/ui/dashboard_test.dart:5",
+              "test/ui/dashboard_test.dart:6",
+              "tool/mock_server.py",
+              "tool/mock_server.py:2",
+              "tool/mock_server.py:15",
+              "tool/mock_server.py:21",
+              "tool/mock_server.py:23"
+            ]
+          }
+        ],
+        "files": [
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/AGENTS.md",
+            "relative_path": "AGENTS.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "AGENTS.md",
+              "AGENTS.md:1",
+              "AGENTS.md:3",
+              "AGENTS.md:11"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.yaml",
+            "relative_path": "pubspec.yaml",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "pubspec.yaml",
+              "pubspec.yaml:1",
+              "pubspec.yaml:2"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/README.md",
+            "relative_path": "README.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "README.md",
+              "README.md:1",
+              "README.md:3",
+              "README.md:5",
+              "README.md:15"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/CONTEXT.md",
+            "relative_path": "CONTEXT.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "CONTEXT.md",
+              "CONTEXT.md:7"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/PROJECT_MAP.json",
+            "relative_path": "PROJECT_MAP.json",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "PROJECT_MAP.json",
+              "PROJECT_MAP.json:2",
+              "PROJECT_MAP.json:6",
+              "PROJECT_MAP.json:7",
+              "PROJECT_MAP.json:10"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/docs/ARCHITECTURE.md",
+            "relative_path": "docs/ARCHITECTURE.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "docs/ARCHITECTURE.md",
+              "docs/ARCHITECTURE.md:8",
+              "docs/ARCHITECTURE.md:17",
+              "docs/ARCHITECTURE.md:20",
+              "docs/ARCHITECTURE.md:24"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/docs/PROTOCOL.md",
+            "relative_path": "docs/PROTOCOL.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "docs/PROTOCOL.md",
+              "docs/PROTOCOL.md:3",
+              "docs/PROTOCOL.md:5",
+              "docs/PROTOCOL.md:7"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.lock",
+            "relative_path": "pubspec.lock",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "pubspec.lock",
+              "pubspec.lock:91",
+              "pubspec.lock:94",
+              "pubspec.lock:163",
+              "pubspec.lock:166"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVELOPMENT.md",
+            "relative_path": "docs/DEVELOPMENT.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "docs/DEVELOPMENT.md",
+              "docs/DEVELOPMENT.md:29",
+              "docs/DEVELOPMENT.md:33",
+              "docs/DEVELOPMENT.md:37"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVICE_INTAKE.md",
+            "relative_path": "docs/DEVICE_INTAKE.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "docs/DEVICE_INTAKE.md",
+              "docs/DEVICE_INTAKE.md:1",
+              "docs/DEVICE_INTAKE.md:28"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/docs/ACCEPTANCE.md",
+            "relative_path": "docs/ACCEPTANCE.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "docs/ACCEPTANCE.md",
+              "docs/ACCEPTANCE.md:10",
+              "docs/ACCEPTANCE.md:36",
+              "docs/ACCEPTANCE.md:40",
+              "docs/ACCEPTANCE.md:46"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/docs/VALIDATION.md",
+            "relative_path": "docs/VALIDATION.md",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "docs/VALIDATION.md",
+              "docs/VALIDATION.md:8",
+              "docs/VALIDATION.md:15",
+              "docs/VALIDATION.md:19"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/main.dart",
+            "relative_path": "lib/main.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/main.dart",
+              "lib/main.dart:4",
+              "lib/main.dart:6",
+              "lib/main.dart:8",
+              "lib/main.dart:11"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/domain/models.dart",
+            "relative_path": "lib/domain/models.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/domain/models.dart",
+              "lib/domain/models.dart:9",
+              "lib/domain/models.dart:18"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/repositories/robot_repository.dart",
+            "relative_path": "lib/data/repositories/robot_repository.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart",
+              "lib/data/repositories/robot_repository.dart:2",
+              "lib/data/repositories/robot_repository.dart:5",
+              "lib/data/repositories/robot_repository.dart:6",
+              "lib/data/repositories/robot_repository.dart:7"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/robot_client.dart",
+            "relative_path": "lib/data/services/robot_client.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart",
+              "lib/data/services/robot_client.dart:7",
+              "lib/data/services/robot_client.dart:9",
+              "lib/data/services/robot_client.dart:12",
+              "lib/data/services/robot_client.dart:13"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/voice_client.dart",
+            "relative_path": "lib/data/services/voice_client.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart",
+              "lib/data/services/voice_client.dart:7",
+              "lib/data/services/voice_client.dart:11",
+              "lib/data/services/voice_client.dart:25",
+              "lib/data/services/voice_client.dart:50"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/audio_capture.dart",
+            "relative_path": "lib/data/services/audio_capture.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/data/services/audio_capture.dart",
+              "lib/data/services/audio_capture.dart:8"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/controller.dart",
+            "relative_path": "lib/ui/controller.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/ui/controller.dart",
+              "lib/ui/controller.dart:5",
+              "lib/ui/controller.dart:9",
+              "lib/ui/controller.dart:10",
+              "lib/ui/controller.dart:17"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/dashboard.dart",
+            "relative_path": "lib/ui/dashboard.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "lib/ui/dashboard.dart",
+              "lib/ui/dashboard.dart:7",
+              "lib/ui/dashboard.dart:9",
+              "lib/ui/dashboard.dart:10",
+              "lib/ui/dashboard.dart:11"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/test/data/protocol_test.dart",
+            "relative_path": "test/data/protocol_test.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "test/data/protocol_test.dart",
+              "test/data/protocol_test.dart:5",
+              "test/data/protocol_test.dart:6",
+              "test/data/protocol_test.dart:7",
+              "test/data/protocol_test.dart:8"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/controller_test.dart",
+            "relative_path": "test/ui/controller_test.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "test/ui/controller_test.dart",
+              "test/ui/controller_test.dart:5",
+              "test/ui/controller_test.dart:6",
+              "test/ui/controller_test.dart:7",
+              "test/ui/controller_test.dart:8"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/dashboard_test.dart",
+            "relative_path": "test/ui/dashboard_test.dart",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart",
+              "test/ui/dashboard_test.dart:3",
+              "test/ui/dashboard_test.dart:4",
+              "test/ui/dashboard_test.dart:5",
+              "test/ui/dashboard_test.dart:6"
+            ]
+          },
+          {
+            "absolute_path": "/Users/forest/code/langGraph/esp_hi_controller/tool/mock_server.py",
+            "relative_path": "tool/mock_server.py",
+            "repo_id": "esp-controller",
+            "unit_id": "esp-controller:.",
+            "relevance": "explicit_candidate_query_match",
+            "evidence_refs": [
+              "tool/mock_server.py",
+              "tool/mock_server.py:2",
+              "tool/mock_server.py:15",
+              "tool/mock_server.py:21",
+              "tool/mock_server.py:23"
+            ]
+          }
+        ],
+        "symbols": [
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/repositories/robot_repository.dart",
+            "line": 2,
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart:2"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/robot_client.dart",
+            "line": 7,
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart:7"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/controller.dart",
+            "line": 5,
+            "evidence_refs": [
+              "lib/ui/controller.dart:5"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/controller_test.dart",
+            "line": 5,
+            "evidence_refs": [
+              "test/ui/controller_test.dart:5"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/PROJECT_MAP.json",
+            "line": 2,
+            "evidence_refs": [
+              "PROJECT_MAP.json:2"
+            ]
+          },
+          {
+            "name": "interface",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/audio_capture.dart",
+            "line": 8,
+            "evidence_refs": [
+              "lib/data/services/audio_capture.dart:8"
+            ]
+          },
+          {
+            "name": "interface",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/voice_client.dart",
+            "line": 7,
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart:7"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/domain/models.dart",
+            "line": 9,
+            "evidence_refs": [
+              "lib/domain/models.dart:9"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/main.dart",
+            "line": 4,
+            "evidence_refs": [
+              "lib/main.dart:4"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/dashboard.dart",
+            "line": 7,
+            "evidence_refs": [
+              "lib/ui/dashboard.dart:7"
+            ]
+          },
+          {
+            "name": "parser",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.lock",
+            "line": 91,
+            "evidence_refs": [
+              "pubspec.lock:91"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.yaml",
+            "line": 1,
+            "evidence_refs": [
+              "pubspec.yaml:1"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/data/protocol_test.dart",
+            "line": 5,
+            "evidence_refs": [
+              "test/data/protocol_test.dart:5"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/dashboard_test.dart",
+            "line": 3,
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart:3"
+            ]
+          },
+          {
+            "name": "no",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/tool/mock_server.py",
+            "line": 2,
+            "evidence_refs": [
+              "tool/mock_server.py:2"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/AGENTS.md",
+            "line": 1,
+            "evidence_refs": [
+              "AGENTS.md:1"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/CONTEXT.md",
+            "line": 7,
+            "evidence_refs": [
+              "CONTEXT.md:7"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/README.md",
+            "line": 1,
+            "evidence_refs": [
+              "README.md:1"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ACCEPTANCE.md",
+            "line": 10,
+            "evidence_refs": [
+              "docs/ACCEPTANCE.md:10"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ARCHITECTURE.md",
+            "line": 8,
+            "evidence_refs": [
+              "docs/ARCHITECTURE.md:8"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVELOPMENT.md",
+            "line": 29,
+            "evidence_refs": [
+              "docs/DEVELOPMENT.md:29"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVICE_INTAKE.md",
+            "line": 1,
+            "evidence_refs": [
+              "docs/DEVICE_INTAKE.md:1"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/PROTOCOL.md",
+            "line": 3,
+            "evidence_refs": [
+              "docs/PROTOCOL.md:3"
+            ]
+          },
+          {
+            "name": "no",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/VALIDATION.md",
+            "line": 8,
+            "evidence_refs": [
+              "docs/VALIDATION.md:8"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/repositories/robot_repository.dart",
+            "line": 5,
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart:5"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/robot_client.dart",
+            "line": 9,
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart:9"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/controller.dart",
+            "line": 9,
+            "evidence_refs": [
+              "lib/ui/controller.dart:9"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/controller_test.dart",
+            "line": 6,
+            "evidence_refs": [
+              "test/ui/controller_test.dart:6"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/PROJECT_MAP.json",
+            "line": 6,
+            "evidence_refs": [
+              "PROJECT_MAP.json:6"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/voice_client.dart",
+            "line": 11,
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart:11"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/domain/models.dart",
+            "line": 18,
+            "evidence_refs": [
+              "lib/domain/models.dart:18"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/main.dart",
+            "line": 6,
+            "evidence_refs": [
+              "lib/main.dart:6"
+            ]
+          },
+          {
+            "name": "widget",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/dashboard.dart",
+            "line": 9,
+            "evidence_refs": [
+              "lib/ui/dashboard.dart:9"
+            ]
+          },
+          {
+            "name": "parser",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.lock",
+            "line": 94,
+            "evidence_refs": [
+              "pubspec.lock:94"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.yaml",
+            "line": 2,
+            "evidence_refs": [
+              "pubspec.yaml:2"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/data/protocol_test.dart",
+            "line": 6,
+            "evidence_refs": [
+              "test/data/protocol_test.dart:6"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/dashboard_test.dart",
+            "line": 4,
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart:4"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/tool/mock_server.py",
+            "line": 15,
+            "evidence_refs": [
+              "tool/mock_server.py:15"
+            ]
+          },
+          {
+            "name": "forge",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/AGENTS.md",
+            "line": 3,
+            "evidence_refs": [
+              "AGENTS.md:3"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/README.md",
+            "line": 3,
+            "evidence_refs": [
+              "README.md:3"
+            ]
+          },
+          {
+            "name": "widget",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ACCEPTANCE.md",
+            "line": 36,
+            "evidence_refs": [
+              "docs/ACCEPTANCE.md:36"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ARCHITECTURE.md",
+            "line": 17,
+            "evidence_refs": [
+              "docs/ARCHITECTURE.md:17"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVELOPMENT.md",
+            "line": 33,
+            "evidence_refs": [
+              "docs/DEVELOPMENT.md:33"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVICE_INTAKE.md",
+            "line": 28,
+            "evidence_refs": [
+              "docs/DEVICE_INTAKE.md:28"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/PROTOCOL.md",
+            "line": 5,
+            "evidence_refs": [
+              "docs/PROTOCOL.md:5"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/VALIDATION.md",
+            "line": 15,
+            "evidence_refs": [
+              "docs/VALIDATION.md:15"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/repositories/robot_repository.dart",
+            "line": 6,
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart:6"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/robot_client.dart",
+            "line": 12,
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart:12"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/controller.dart",
+            "line": 10,
+            "evidence_refs": [
+              "lib/ui/controller.dart:10"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/controller_test.dart",
+            "line": 7,
+            "evidence_refs": [
+              "test/ui/controller_test.dart:7"
+            ]
+          },
+          {
+            "name": "forge",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/PROJECT_MAP.json",
+            "line": 7,
+            "evidence_refs": [
+              "PROJECT_MAP.json:7"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/voice_client.dart",
+            "line": 25,
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart:25"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/main.dart",
+            "line": 8,
+            "evidence_refs": [
+              "lib/main.dart:8"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/dashboard.dart",
+            "line": 10,
+            "evidence_refs": [
+              "lib/ui/dashboard.dart:10"
+            ]
+          },
+          {
+            "name": "interface",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.lock",
+            "line": 163,
+            "evidence_refs": [
+              "pubspec.lock:163"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/data/protocol_test.dart",
+            "line": 7,
+            "evidence_refs": [
+              "test/data/protocol_test.dart:7"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/dashboard_test.dart",
+            "line": 5,
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart:5"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/tool/mock_server.py",
+            "line": 21,
+            "evidence_refs": [
+              "tool/mock_server.py:21"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/AGENTS.md",
+            "line": 11,
+            "evidence_refs": [
+              "AGENTS.md:11"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/README.md",
+            "line": 5,
+            "evidence_refs": [
+              "README.md:5"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ACCEPTANCE.md",
+            "line": 40,
+            "evidence_refs": [
+              "docs/ACCEPTANCE.md:40"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ARCHITECTURE.md",
+            "line": 20,
+            "evidence_refs": [
+              "docs/ARCHITECTURE.md:20"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/DEVELOPMENT.md",
+            "line": 37,
+            "evidence_refs": [
+              "docs/DEVELOPMENT.md:37"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/PROTOCOL.md",
+            "line": 7,
+            "evidence_refs": [
+              "docs/PROTOCOL.md:7"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/VALIDATION.md",
+            "line": 19,
+            "evidence_refs": [
+              "docs/VALIDATION.md:19"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/repositories/robot_repository.dart",
+            "line": 7,
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart:7"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/robot_client.dart",
+            "line": 13,
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart:13"
+            ]
+          },
+          {
+            "name": "robot",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/controller.dart",
+            "line": 17,
+            "evidence_refs": [
+              "lib/ui/controller.dart:17"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/controller_test.dart",
+            "line": 8,
+            "evidence_refs": [
+              "test/ui/controller_test.dart:8"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/PROJECT_MAP.json",
+            "line": 10,
+            "evidence_refs": [
+              "PROJECT_MAP.json:10"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/data/services/voice_client.dart",
+            "line": 50,
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart:50"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/main.dart",
+            "line": 11,
+            "evidence_refs": [
+              "lib/main.dart:11"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/lib/ui/dashboard.dart",
+            "line": 11,
+            "evidence_refs": [
+              "lib/ui/dashboard.dart:11"
+            ]
+          },
+          {
+            "name": "interface",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/pubspec.lock",
+            "line": 166,
+            "evidence_refs": [
+              "pubspec.lock:166"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/data/protocol_test.dart",
+            "line": 8,
+            "evidence_refs": [
+              "test/data/protocol_test.dart:8"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/test/ui/dashboard_test.dart",
+            "line": 6,
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart:6"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/tool/mock_server.py",
+            "line": 23,
+            "evidence_refs": [
+              "tool/mock_server.py:23"
+            ]
+          },
+          {
+            "name": "agent",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/README.md",
+            "line": 15,
+            "evidence_refs": [
+              "README.md:15"
+            ]
+          },
+          {
+            "name": "esp",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ACCEPTANCE.md",
+            "line": 46,
+            "evidence_refs": [
+              "docs/ACCEPTANCE.md:46"
+            ]
+          },
+          {
+            "name": "controller",
+            "kind": "symbol",
+            "file": "/Users/forest/code/langGraph/esp_hi_controller/docs/ARCHITECTURE.md",
+            "line": 24,
+            "evidence_refs": [
+              "docs/ARCHITECTURE.md:24"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:AGENTS.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:pubspec.yaml",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:README.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:CONTEXT.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:PROJECT_MAP.json",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:docs/ARCHITECTURE.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:docs/PROTOCOL.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:pubspec.lock",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:docs/DEVELOPMENT.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:docs/DEVICE_INTAKE.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:docs/ACCEPTANCE.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:docs/VALIDATION.md",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/main.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/domain/models.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/data/repositories/robot_repository.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/data/services/robot_client.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/data/services/voice_client.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/data/services/audio_capture.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/ui/controller.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:lib/ui/dashboard.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:test/data/protocol_test.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:test/ui/controller_test.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:test/ui/dashboard_test.dart",
+            "provenance": "filesystem_agent_ancestor"
+          },
+          {
+            "path": "AGENTS.md",
+            "scope": ".",
+            "applies_to": "esp-controller:tool/mock_server.py",
+            "provenance": "filesystem_agent_ancestor"
+          }
+        ],
+        "dependencies": [],
+        "unknowns": [],
+        "confidence": "MEDIUM",
+        "metrics": {
+          "searched_repositories": 1,
+          "searched_files": 24,
+          "selected_files": 24,
+          "candidate_files": 24,
+          "evidence_count": 80,
+          "context_size_estimate": 128,
+          "rule_files": 1,
+          "rule_target_files": 24,
+          "missing_rule_candidates": 0
+        },
+        "planned_capabilities": []
+      },
+      "capability_analysis": {
+        "requirement": "esp-controller agent contracts independent_robot_controller_baseline_no_forge_integration public interface release parser controller widget",
+        "target_repository": "esp-controller",
+        "context_ref": {
+          "confidence": "MEDIUM",
+          "metrics": {
+            "searched_repositories": 1,
+            "searched_files": 24,
+            "selected_files": 24,
+            "candidate_files": 24,
+            "evidence_count": 80,
+            "context_size_estimate": 128,
+            "rule_files": 1,
+            "rule_target_files": 24,
+            "missing_rule_candidates": 0
+          },
+          "evidence_kinds": {
+            "AGENTS.md": "guidance",
+            "pubspec.yaml": "configuration",
+            "README.md": "guidance",
+            "CONTEXT.md": "guidance",
+            "PROJECT_MAP.json": "configuration",
+            "docs/ARCHITECTURE.md": "guidance",
+            "docs/PROTOCOL.md": "guidance",
+            "pubspec.lock": "configuration",
+            "docs/DEVELOPMENT.md": "guidance",
+            "docs/DEVICE_INTAKE.md": "guidance",
+            "docs/ACCEPTANCE.md": "guidance",
+            "docs/VALIDATION.md": "guidance",
+            "lib/main.dart": "source",
+            "lib/domain/models.dart": "source",
+            "lib/data/repositories/robot_repository.dart": "source",
+            "lib/data/services/robot_client.dart": "source",
+            "lib/data/services/voice_client.dart": "source",
+            "lib/data/services/audio_capture.dart": "source",
+            "lib/ui/controller.dart": "source",
+            "lib/ui/dashboard.dart": "source",
+            "test/data/protocol_test.dart": "source",
+            "test/ui/controller_test.dart": "source",
+            "test/ui/dashboard_test.dart": "source",
+            "tool/mock_server.py": "script"
+          },
+          "query_relevance": {
+            "AGENTS.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "AGENTS.md:1",
+                "AGENTS.md:3",
+                "AGENTS.md:11"
+              ]
+            },
+            "pubspec.yaml": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "pubspec.yaml:1",
+                "pubspec.yaml:2"
+              ]
+            },
+            "README.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "README.md:1",
+                "README.md:3",
+                "README.md:5",
+                "README.md:15",
+                "README.md:26",
+                "README.md:49",
+                "README.md:58",
+                "README.md:70",
+                "README.md:80"
+              ]
+            },
+            "CONTEXT.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "CONTEXT.md:7"
+              ]
+            },
+            "PROJECT_MAP.json": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "PROJECT_MAP.json:2",
+                "PROJECT_MAP.json:6",
+                "PROJECT_MAP.json:7",
+                "PROJECT_MAP.json:10",
+                "PROJECT_MAP.json:12",
+                "PROJECT_MAP.json:13",
+                "PROJECT_MAP.json:14",
+                "PROJECT_MAP.json:15",
+                "PROJECT_MAP.json:16",
+                "PROJECT_MAP.json:29",
+                "PROJECT_MAP.json:31",
+                "PROJECT_MAP.json:73",
+                "PROJECT_MAP.json:74",
+                "PROJECT_MAP.json:95",
+                "PROJECT_MAP.json:118",
+                "PROJECT_MAP.json:119",
+                "PROJECT_MAP.json:123",
+                "PROJECT_MAP.json:124",
+                "PROJECT_MAP.json:128",
+                "PROJECT_MAP.json:138",
+                "PROJECT_MAP.json:139",
+                "PROJECT_MAP.json:143",
+                "PROJECT_MAP.json:144",
+                "PROJECT_MAP.json:145",
+                "PROJECT_MAP.json:149",
+                "PROJECT_MAP.json:160",
+                "PROJECT_MAP.json:168",
+                "PROJECT_MAP.json:169",
+                "PROJECT_MAP.json:173",
+                "PROJECT_MAP.json:183",
+                "PROJECT_MAP.json:185",
+                "PROJECT_MAP.json:189",
+                "PROJECT_MAP.json:194",
+                "PROJECT_MAP.json:204",
+                "PROJECT_MAP.json:208",
+                "PROJECT_MAP.json:209",
+                "PROJECT_MAP.json:210",
+                "PROJECT_MAP.json:213",
+                "PROJECT_MAP.json:223",
+                "PROJECT_MAP.json:228",
+                "PROJECT_MAP.json:231",
+                "PROJECT_MAP.json:240",
+                "PROJECT_MAP.json:244",
+                "PROJECT_MAP.json:245",
+                "PROJECT_MAP.json:255",
+                "PROJECT_MAP.json:256",
+                "PROJECT_MAP.json:259",
+                "PROJECT_MAP.json:260",
+                "PROJECT_MAP.json:275",
+                "PROJECT_MAP.json:302",
+                "PROJECT_MAP.json:311",
+                "PROJECT_MAP.json:322",
+                "PROJECT_MAP.json:350",
+                "PROJECT_MAP.json:361",
+                "PROJECT_MAP.json:369",
+                "PROJECT_MAP.json:376",
+                "PROJECT_MAP.json:387",
+                "PROJECT_MAP.json:396",
+                "PROJECT_MAP.json:405",
+                "PROJECT_MAP.json:407"
+              ]
+            },
+            "docs/ARCHITECTURE.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "docs/ARCHITECTURE.md:8",
+                "docs/ARCHITECTURE.md:17",
+                "docs/ARCHITECTURE.md:20",
+                "docs/ARCHITECTURE.md:24",
+                "docs/ARCHITECTURE.md:31",
+                "docs/ARCHITECTURE.md:40",
+                "docs/ARCHITECTURE.md:45",
+                "docs/ARCHITECTURE.md:46",
+                "docs/ARCHITECTURE.md:56",
+                "docs/ARCHITECTURE.md:57",
+                "docs/ARCHITECTURE.md:59",
+                "docs/ARCHITECTURE.md:60",
+                "docs/ARCHITECTURE.md:61",
+                "docs/ARCHITECTURE.md:62",
+                "docs/ARCHITECTURE.md:64",
+                "docs/ARCHITECTURE.md:80",
+                "docs/ARCHITECTURE.md:82",
+                "docs/ARCHITECTURE.md:84",
+                "docs/ARCHITECTURE.md:86"
+              ]
+            },
+            "docs/PROTOCOL.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "docs/PROTOCOL.md:3",
+                "docs/PROTOCOL.md:5",
+                "docs/PROTOCOL.md:7",
+                "docs/PROTOCOL.md:9",
+                "docs/PROTOCOL.md:11",
+                "docs/PROTOCOL.md:28",
+                "docs/PROTOCOL.md:32",
+                "docs/PROTOCOL.md:35",
+                "docs/PROTOCOL.md:46",
+                "docs/PROTOCOL.md:47"
+              ]
+            },
+            "pubspec.lock": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "pubspec.lock:91",
+                "pubspec.lock:94",
+                "pubspec.lock:163",
+                "pubspec.lock:166",
+                "pubspec.lock:211",
+                "pubspec.lock:214"
+              ]
+            },
+            "docs/DEVELOPMENT.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "docs/DEVELOPMENT.md:29",
+                "docs/DEVELOPMENT.md:33",
+                "docs/DEVELOPMENT.md:37",
+                "docs/DEVELOPMENT.md:39",
+                "docs/DEVELOPMENT.md:43",
+                "docs/DEVELOPMENT.md:47",
+                "docs/DEVELOPMENT.md:55"
+              ]
+            },
+            "docs/DEVICE_INTAKE.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "docs/DEVICE_INTAKE.md:1",
+                "docs/DEVICE_INTAKE.md:28"
+              ]
+            },
+            "docs/ACCEPTANCE.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "docs/ACCEPTANCE.md:10",
+                "docs/ACCEPTANCE.md:36",
+                "docs/ACCEPTANCE.md:40",
+                "docs/ACCEPTANCE.md:46",
+                "docs/ACCEPTANCE.md:48"
+              ]
+            },
+            "docs/VALIDATION.md": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "docs/VALIDATION.md:8",
+                "docs/VALIDATION.md:15",
+                "docs/VALIDATION.md:19",
+                "docs/VALIDATION.md:25"
+              ]
+            },
+            "lib/main.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/main.dart:4",
+                "lib/main.dart:6",
+                "lib/main.dart:8",
+                "lib/main.dart:11",
+                "lib/main.dart:13",
+                "lib/main.dart:14",
+                "lib/main.dart:15",
+                "lib/main.dart:17",
+                "lib/main.dart:20",
+                "lib/main.dart:22",
+                "lib/main.dart:28",
+                "lib/main.dart:29",
+                "lib/main.dart:30",
+                "lib/main.dart:31",
+                "lib/main.dart:32",
+                "lib/main.dart:35",
+                "lib/main.dart:36",
+                "lib/main.dart:45",
+                "lib/main.dart:51",
+                "lib/main.dart:52",
+                "lib/main.dart:68"
+              ]
+            },
+            "lib/domain/models.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/domain/models.dart:9",
+                "lib/domain/models.dart:18"
+              ]
+            },
+            "lib/data/repositories/robot_repository.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/data/repositories/robot_repository.dart:2",
+                "lib/data/repositories/robot_repository.dart:5",
+                "lib/data/repositories/robot_repository.dart:6",
+                "lib/data/repositories/robot_repository.dart:7",
+                "lib/data/repositories/robot_repository.dart:9",
+                "lib/data/repositories/robot_repository.dart:10",
+                "lib/data/repositories/robot_repository.dart:11",
+                "lib/data/repositories/robot_repository.dart:15",
+                "lib/data/repositories/robot_repository.dart:18"
+              ]
+            },
+            "lib/data/services/robot_client.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/data/services/robot_client.dart:7",
+                "lib/data/services/robot_client.dart:9",
+                "lib/data/services/robot_client.dart:12",
+                "lib/data/services/robot_client.dart:13",
+                "lib/data/services/robot_client.dart:18",
+                "lib/data/services/robot_client.dart:22",
+                "lib/data/services/robot_client.dart:23",
+                "lib/data/services/robot_client.dart:34",
+                "lib/data/services/robot_client.dart:37",
+                "lib/data/services/robot_client.dart:42",
+                "lib/data/services/robot_client.dart:63"
+              ]
+            },
+            "lib/data/services/voice_client.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/data/services/voice_client.dart:7",
+                "lib/data/services/voice_client.dart:11",
+                "lib/data/services/voice_client.dart:25",
+                "lib/data/services/voice_client.dart:50",
+                "lib/data/services/voice_client.dart:64",
+                "lib/data/services/voice_client.dart:74"
+              ]
+            },
+            "lib/data/services/audio_capture.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/data/services/audio_capture.dart:8"
+              ]
+            },
+            "lib/ui/controller.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/ui/controller.dart:5",
+                "lib/ui/controller.dart:9",
+                "lib/ui/controller.dart:10",
+                "lib/ui/controller.dart:17",
+                "lib/ui/controller.dart:18",
+                "lib/ui/controller.dart:44",
+                "lib/ui/controller.dart:171",
+                "lib/ui/controller.dart:273",
+                "lib/ui/controller.dart:275",
+                "lib/ui/controller.dart:299"
+              ]
+            },
+            "lib/ui/dashboard.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "lib/ui/dashboard.dart:7",
+                "lib/ui/dashboard.dart:9",
+                "lib/ui/dashboard.dart:10",
+                "lib/ui/dashboard.dart:11",
+                "lib/ui/dashboard.dart:17",
+                "lib/ui/dashboard.dart:18",
+                "lib/ui/dashboard.dart:19",
+                "lib/ui/dashboard.dart:20",
+                "lib/ui/dashboard.dart:33",
+                "lib/ui/dashboard.dart:43",
+                "lib/ui/dashboard.dart:118",
+                "lib/ui/dashboard.dart:136",
+                "lib/ui/dashboard.dart:162",
+                "lib/ui/dashboard.dart:191",
+                "lib/ui/dashboard.dart:208",
+                "lib/ui/dashboard.dart:216",
+                "lib/ui/dashboard.dart:263",
+                "lib/ui/dashboard.dart:274",
+                "lib/ui/dashboard.dart:279",
+                "lib/ui/dashboard.dart:281",
+                "lib/ui/dashboard.dart:285",
+                "lib/ui/dashboard.dart:296",
+                "lib/ui/dashboard.dart:297",
+                "lib/ui/dashboard.dart:298",
+                "lib/ui/dashboard.dart:318",
+                "lib/ui/dashboard.dart:325",
+                "lib/ui/dashboard.dart:346",
+                "lib/ui/dashboard.dart:357",
+                "lib/ui/dashboard.dart:396",
+                "lib/ui/dashboard.dart:447",
+                "lib/ui/dashboard.dart:516",
+                "lib/ui/dashboard.dart:519"
+              ]
+            },
+            "test/data/protocol_test.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "test/data/protocol_test.dart:5",
+                "test/data/protocol_test.dart:6",
+                "test/data/protocol_test.dart:7",
+                "test/data/protocol_test.dart:8",
+                "test/data/protocol_test.dart:19",
+                "test/data/protocol_test.dart:29",
+                "test/data/protocol_test.dart:30",
+                "test/data/protocol_test.dart:37",
+                "test/data/protocol_test.dart:62",
+                "test/data/protocol_test.dart:69",
+                "test/data/protocol_test.dart:78",
+                "test/data/protocol_test.dart:82",
+                "test/data/protocol_test.dart:85",
+                "test/data/protocol_test.dart:89",
+                "test/data/protocol_test.dart:97",
+                "test/data/protocol_test.dart:105",
+                "test/data/protocol_test.dart:112",
+                "test/data/protocol_test.dart:113",
+                "test/data/protocol_test.dart:140",
+                "test/data/protocol_test.dart:155",
+                "test/data/protocol_test.dart:174"
+              ]
+            },
+            "test/ui/controller_test.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "test/ui/controller_test.dart:5",
+                "test/ui/controller_test.dart:6",
+                "test/ui/controller_test.dart:7",
+                "test/ui/controller_test.dart:8",
+                "test/ui/controller_test.dart:9",
+                "test/ui/controller_test.dart:10",
+                "test/ui/controller_test.dart:12",
+                "test/ui/controller_test.dart:22",
+                "test/ui/controller_test.dart:61",
+                "test/ui/controller_test.dart:62",
+                "test/ui/controller_test.dart:64",
+                "test/ui/controller_test.dart:65",
+                "test/ui/controller_test.dart:66",
+                "test/ui/controller_test.dart:67",
+                "test/ui/controller_test.dart:70",
+                "test/ui/controller_test.dart:80",
+                "test/ui/controller_test.dart:81",
+                "test/ui/controller_test.dart:82",
+                "test/ui/controller_test.dart:84",
+                "test/ui/controller_test.dart:85",
+                "test/ui/controller_test.dart:86",
+                "test/ui/controller_test.dart:87",
+                "test/ui/controller_test.dart:97",
+                "test/ui/controller_test.dart:99",
+                "test/ui/controller_test.dart:101",
+                "test/ui/controller_test.dart:110",
+                "test/ui/controller_test.dart:112",
+                "test/ui/controller_test.dart:114",
+                "test/ui/controller_test.dart:123",
+                "test/ui/controller_test.dart:127",
+                "test/ui/controller_test.dart:148",
+                "test/ui/controller_test.dart:158",
+                "test/ui/controller_test.dart:159",
+                "test/ui/controller_test.dart:160",
+                "test/ui/controller_test.dart:163",
+                "test/ui/controller_test.dart:164",
+                "test/ui/controller_test.dart:169",
+                "test/ui/controller_test.dart:170",
+                "test/ui/controller_test.dart:171",
+                "test/ui/controller_test.dart:172",
+                "test/ui/controller_test.dart:175",
+                "test/ui/controller_test.dart:176",
+                "test/ui/controller_test.dart:184",
+                "test/ui/controller_test.dart:185"
+              ]
+            },
+            "test/ui/dashboard_test.dart": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "test/ui/dashboard_test.dart:3",
+                "test/ui/dashboard_test.dart:4",
+                "test/ui/dashboard_test.dart:5",
+                "test/ui/dashboard_test.dart:6",
+                "test/ui/dashboard_test.dart:7",
+                "test/ui/dashboard_test.dart:8",
+                "test/ui/dashboard_test.dart:9",
+                "test/ui/dashboard_test.dart:11",
+                "test/ui/dashboard_test.dart:12",
+                "test/ui/dashboard_test.dart:13",
+                "test/ui/dashboard_test.dart:16",
+                "test/ui/dashboard_test.dart:17",
+                "test/ui/dashboard_test.dart:34",
+                "test/ui/dashboard_test.dart:36",
+                "test/ui/dashboard_test.dart:37",
+                "test/ui/dashboard_test.dart:61",
+                "test/ui/dashboard_test.dart:63",
+                "test/ui/dashboard_test.dart:73"
+              ]
+            },
+            "tool/mock_server.py": {
+              "matched": true,
+              "status": "matched",
+              "evidence_refs": [
+                "tool/mock_server.py:2",
+                "tool/mock_server.py:15",
+                "tool/mock_server.py:21",
+                "tool/mock_server.py:23",
+                "tool/mock_server.py:46",
+                "tool/mock_server.py:47",
+                "tool/mock_server.py:60",
+                "tool/mock_server.py:64",
+                "tool/mock_server.py:65",
+                "tool/mock_server.py:66",
+                "tool/mock_server.py:67"
+              ]
+            }
+          }
+        },
+        "capabilities": [
+          {
+            "capability_id": "capability:esp-controller:lib/main.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/main.dart"
+            ],
+            "symbols": [
+              "robot",
+              "robot",
+              "controller",
+              "esp"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "ui_only",
+            "coupling": {
+              "ui": "HIGH",
+              "application_state": "HIGH",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/main.dart",
+              "lib/main.dart:4",
+              "lib/main.dart:6",
+              "lib/main.dart:8",
+              "lib/main.dart:11"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/domain/models.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/domain/models.dart"
+            ],
+            "symbols": [
+              "robot",
+              "robot"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "shared_core",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "LOW",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/domain/models.dart",
+              "lib/domain/models.dart:9",
+              "lib/domain/models.dart:18"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/repositories/robot_repository.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/data/repositories/robot_repository.dart"
+            ],
+            "symbols": [
+              "robot",
+              "robot",
+              "robot",
+              "robot"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "unknown",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "NONE",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart",
+              "lib/data/repositories/robot_repository.dart:2",
+              "lib/data/repositories/robot_repository.dart:5",
+              "lib/data/repositories/robot_repository.dart:6",
+              "lib/data/repositories/robot_repository.dart:7"
+            ],
+            "confidence": "MEDIUM",
+            "unknowns": [
+              "Insufficient bounded source evidence for ownership."
+            ]
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/services/robot_client.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/data/services/robot_client.dart"
+            ],
+            "symbols": [
+              "robot",
+              "robot",
+              "robot",
+              "robot"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "unknown",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "NONE",
+              "platform": "NONE",
+              "external_contract": "MEDIUM"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart",
+              "lib/data/services/robot_client.dart:7",
+              "lib/data/services/robot_client.dart:9",
+              "lib/data/services/robot_client.dart:12",
+              "lib/data/services/robot_client.dart:13"
+            ],
+            "confidence": "MEDIUM",
+            "unknowns": [
+              "Insufficient bounded source evidence for ownership."
+            ]
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/services/voice_client.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/data/services/voice_client.dart"
+            ],
+            "symbols": [
+              "interface",
+              "robot",
+              "robot",
+              "esp"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "unknown",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "NONE",
+              "platform": "NONE",
+              "external_contract": "MEDIUM"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart",
+              "lib/data/services/voice_client.dart:7",
+              "lib/data/services/voice_client.dart:11",
+              "lib/data/services/voice_client.dart:25",
+              "lib/data/services/voice_client.dart:50"
+            ],
+            "confidence": "MEDIUM",
+            "unknowns": [
+              "Insufficient bounded source evidence for ownership."
+            ]
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/services/audio_capture.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/data/services/audio_capture.dart"
+            ],
+            "symbols": [
+              "interface"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "unknown",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "NONE",
+              "platform": "NONE",
+              "external_contract": "MEDIUM"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/data/services/audio_capture.dart",
+              "lib/data/services/audio_capture.dart:8"
+            ],
+            "confidence": "MEDIUM",
+            "unknowns": [
+              "Insufficient bounded source evidence for ownership."
+            ]
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/ui/controller.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/ui/controller.dart"
+            ],
+            "symbols": [
+              "robot",
+              "controller",
+              "controller",
+              "robot"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "shared_core",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "HIGH",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/ui/controller.dart",
+              "lib/ui/controller.dart:5",
+              "lib/ui/controller.dart:9",
+              "lib/ui/controller.dart:10",
+              "lib/ui/controller.dart:17"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/ui/dashboard.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "lib/ui/dashboard.dart"
+            ],
+            "symbols": [
+              "controller",
+              "widget",
+              "controller",
+              "controller"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "ui_only",
+            "coupling": {
+              "ui": "HIGH",
+              "application_state": "HIGH",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "lib/ui/dashboard.dart",
+              "lib/ui/dashboard.dart:7",
+              "lib/ui/dashboard.dart:9",
+              "lib/ui/dashboard.dart:10",
+              "lib/ui/dashboard.dart:11"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          },
+          {
+            "capability_id": "capability:esp-controller:test/data/protocol_test.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "test/data/protocol_test.dart"
+            ],
+            "symbols": [
+              "esp",
+              "esp",
+              "esp",
+              "esp"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "shared_core",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "NONE",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "test/data/protocol_test.dart",
+              "test/data/protocol_test.dart:5",
+              "test/data/protocol_test.dart:6",
+              "test/data/protocol_test.dart:7",
+              "test/data/protocol_test.dart:8"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          },
+          {
+            "capability_id": "capability:esp-controller:test/ui/controller_test.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "test/ui/controller_test.dart"
+            ],
+            "symbols": [
+              "esp",
+              "esp",
+              "esp",
+              "esp"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "unknown",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "HIGH",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "test/ui/controller_test.dart",
+              "test/ui/controller_test.dart:5",
+              "test/ui/controller_test.dart:6",
+              "test/ui/controller_test.dart:7",
+              "test/ui/controller_test.dart:8"
+            ],
+            "confidence": "MEDIUM",
+            "unknowns": [
+              "Insufficient bounded source evidence for ownership."
+            ]
+          },
+          {
+            "capability_id": "capability:esp-controller:test/ui/dashboard_test.dart",
+            "label": "source_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "test/ui/dashboard_test.dart"
+            ],
+            "symbols": [
+              "esp",
+              "esp",
+              "esp",
+              "esp"
+            ],
+            "responsibilities": [
+              "source evidence anchor"
+            ],
+            "ownership": "ui_only",
+            "coupling": {
+              "ui": "HIGH",
+              "application_state": "HIGH",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart",
+              "test/ui/dashboard_test.dart:3",
+              "test/ui/dashboard_test.dart:4",
+              "test/ui/dashboard_test.dart:5",
+              "test/ui/dashboard_test.dart:6"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          },
+          {
+            "capability_id": "capability:esp-controller:tool/mock_server.py",
+            "label": "script_evidence",
+            "target_repo": "esp-controller",
+            "development_units": [
+              "esp-controller:."
+            ],
+            "files": [
+              "tool/mock_server.py"
+            ],
+            "symbols": [
+              "no",
+              "esp",
+              "esp",
+              "esp"
+            ],
+            "responsibilities": [
+              "script evidence anchor"
+            ],
+            "ownership": "shared_core",
+            "coupling": {
+              "ui": "NONE",
+              "application_state": "NONE",
+              "platform": "NONE",
+              "external_contract": "NONE"
+            },
+            "dependencies": [],
+            "evidence_refs": [
+              "tool/mock_server.py",
+              "tool/mock_server.py:2",
+              "tool/mock_server.py:15",
+              "tool/mock_server.py:21",
+              "tool/mock_server.py:23"
+            ],
+            "confidence": "HIGH",
+            "unknowns": []
+          }
+        ],
+        "workspace_matches": [],
+        "extraction_assessments": [
+          {
+            "capability_id": "capability:esp-controller:lib/main.dart",
+            "decision": "UNKNOWN",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=ui_only"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "lib/main.dart",
+              "lib/main.dart:4",
+              "lib/main.dart:6",
+              "lib/main.dart:8",
+              "lib/main.dart:11"
+            ],
+            "confidence": "HIGH"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/domain/models.dart",
+            "decision": "NEW_SHARED_CORE_CANDIDATE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=shared_core"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "lib/domain/models.dart",
+              "lib/domain/models.dart:9",
+              "lib/domain/models.dart:18"
+            ],
+            "confidence": "HIGH"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/repositories/robot_repository.dart",
+            "decision": "NOT_ENOUGH_EVIDENCE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=unknown"
+            ],
+            "blockers": [
+              "Insufficient bounded source evidence for ownership."
+            ],
+            "evidence_refs": [
+              "lib/data/repositories/robot_repository.dart",
+              "lib/data/repositories/robot_repository.dart:2",
+              "lib/data/repositories/robot_repository.dart:5",
+              "lib/data/repositories/robot_repository.dart:6",
+              "lib/data/repositories/robot_repository.dart:7"
+            ],
+            "confidence": "MEDIUM"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/services/robot_client.dart",
+            "decision": "NOT_ENOUGH_EVIDENCE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=unknown"
+            ],
+            "blockers": [
+              "Insufficient bounded source evidence for ownership."
+            ],
+            "evidence_refs": [
+              "lib/data/services/robot_client.dart",
+              "lib/data/services/robot_client.dart:7",
+              "lib/data/services/robot_client.dart:9",
+              "lib/data/services/robot_client.dart:12",
+              "lib/data/services/robot_client.dart:13"
+            ],
+            "confidence": "MEDIUM"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/services/voice_client.dart",
+            "decision": "NOT_ENOUGH_EVIDENCE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=unknown"
+            ],
+            "blockers": [
+              "Insufficient bounded source evidence for ownership."
+            ],
+            "evidence_refs": [
+              "lib/data/services/voice_client.dart",
+              "lib/data/services/voice_client.dart:7",
+              "lib/data/services/voice_client.dart:11",
+              "lib/data/services/voice_client.dart:25",
+              "lib/data/services/voice_client.dart:50"
+            ],
+            "confidence": "MEDIUM"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/data/services/audio_capture.dart",
+            "decision": "NOT_ENOUGH_EVIDENCE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=unknown"
+            ],
+            "blockers": [
+              "Insufficient bounded source evidence for ownership."
+            ],
+            "evidence_refs": [
+              "lib/data/services/audio_capture.dart",
+              "lib/data/services/audio_capture.dart:8"
+            ],
+            "confidence": "MEDIUM"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/ui/controller.dart",
+            "decision": "NOT_ENOUGH_EVIDENCE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=shared_core"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "lib/ui/controller.dart",
+              "lib/ui/controller.dart:5",
+              "lib/ui/controller.dart:9",
+              "lib/ui/controller.dart:10",
+              "lib/ui/controller.dart:17"
+            ],
+            "confidence": "HIGH"
+          },
+          {
+            "capability_id": "capability:esp-controller:lib/ui/dashboard.dart",
+            "decision": "UNKNOWN",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=ui_only"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "lib/ui/dashboard.dart",
+              "lib/ui/dashboard.dart:7",
+              "lib/ui/dashboard.dart:9",
+              "lib/ui/dashboard.dart:10",
+              "lib/ui/dashboard.dart:11"
+            ],
+            "confidence": "HIGH"
+          },
+          {
+            "capability_id": "capability:esp-controller:test/data/protocol_test.dart",
+            "decision": "NEW_SHARED_CORE_CANDIDATE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=shared_core"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "test/data/protocol_test.dart",
+              "test/data/protocol_test.dart:5",
+              "test/data/protocol_test.dart:6",
+              "test/data/protocol_test.dart:7",
+              "test/data/protocol_test.dart:8"
+            ],
+            "confidence": "HIGH"
+          },
+          {
+            "capability_id": "capability:esp-controller:test/ui/controller_test.dart",
+            "decision": "NOT_ENOUGH_EVIDENCE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=unknown"
+            ],
+            "blockers": [
+              "Insufficient bounded source evidence for ownership."
+            ],
+            "evidence_refs": [
+              "test/ui/controller_test.dart",
+              "test/ui/controller_test.dart:5",
+              "test/ui/controller_test.dart:6",
+              "test/ui/controller_test.dart:7",
+              "test/ui/controller_test.dart:8"
+            ],
+            "confidence": "MEDIUM"
+          },
+          {
+            "capability_id": "capability:esp-controller:test/ui/dashboard_test.dart",
+            "decision": "UNKNOWN",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=ui_only"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "test/ui/dashboard_test.dart",
+              "test/ui/dashboard_test.dart:3",
+              "test/ui/dashboard_test.dart:4",
+              "test/ui/dashboard_test.dart:5",
+              "test/ui/dashboard_test.dart:6"
+            ],
+            "confidence": "HIGH"
+          },
+          {
+            "capability_id": "capability:esp-controller:tool/mock_server.py",
+            "decision": "NEW_SHARED_CORE_CANDIDATE",
+            "target_repo": null,
+            "target_unit": null,
+            "reasons": [
+              "ownership=shared_core"
+            ],
+            "blockers": [],
+            "evidence_refs": [
+              "tool/mock_server.py",
+              "tool/mock_server.py:2",
+              "tool/mock_server.py:15",
+              "tool/mock_server.py:21",
+              "tool/mock_server.py:23"
+            ],
+            "confidence": "HIGH"
+          }
+        ],
+        "keep_in_application": [],
+        "extraction_candidates": [
+          "capability:esp-controller:lib/domain/models.dart",
+          "capability:esp-controller:test/data/protocol_test.dart",
+          "capability:esp-controller:tool/mock_server.py"
+        ],
+        "unknowns": [
+          "Insufficient bounded source evidence for ownership.",
+          "Insufficient bounded source evidence for ownership.",
+          "Insufficient bounded source evidence for ownership.",
+          "Insufficient bounded source evidence for ownership.",
+          "Insufficient bounded source evidence for ownership."
+        ],
+        "evidence_summary": {
+          "context_evidence": 80,
+          "capability_nodes": 12
+        },
+        "metrics": {
+          "bounded_files_read": 24,
+          "capabilities": 12,
+          "matches": 0,
+          "control_evidence_files": 12,
+          "source_evidence_files": 11,
+          "script_evidence_files": 1,
+          "query_matched_capabilities": 12,
+          "query_unmatched_capabilities": 0,
+          "query_actionable_decisions": 3,
+          "abstained_extraction_decisions": 6
+        }
+      },
+      "retired_candidates": [],
+      "required_files": [
+        "pubspec.yaml",
+        "AGENTS.md",
+        "README.md",
+        "CONTEXT.md",
+        "PROJECT_MAP.json",
+        "docs/ARCHITECTURE.md",
+        "docs/PROTOCOL.md"
+      ],
+      "project_facts": {
+        "project_work_queue": {
+          "status": "NOT_OBSERVED",
+          "tasks": [],
+          "unknowns": []
+        },
+        "release_contract": {
+          "status": "NOT_CONFIGURED",
+          "unknowns": []
+        }
+      },
+      "capture_status": "REFRESHED_WITH_GAPS",
+      "blockers": [
+        "GIT_SOURCE_SHA_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "SOURCE_CHANGED_DURING_CAPTURE: HEAD"
+      ],
+      "gaps": [
+        "GIT_BRANCH_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "GIT_INDEX_PATHS_UNAVAILABLE: error: unknown option `cached'\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u                    generate patch\n    -U, --unified[=<n>]   generate diffs with <n> lines context\n    -W, --[no-]function-context\n                          generate diffs with <n> lines context\n    --raw                 generate the diff in raw format\n    --patch-with-raw      synonym for '-p --raw'\n    --patch-with-stat     synonym for '-p --stat'\n    --numstat             machine friendly --stat\n    --shortstat           output only the last line of --stat\n    -X, --dirstat[=<param1>,<param2>...]\n                          output the distribution of relative amount of changes for each sub-directory\n    --cumulative          synonym for --dirstat=cumulative\n    --dirstat-by-file[=<param1>,<param2>...]\n                          synonym for --dirstat=files,<param1>,<param2>...\n    --check               warn if changes introduce conflict markers or whitespace errors\n    --summary             condensed summary such as creations, renames and mode changes\n    --name-only           show only names of changed files\n    --name-status         show only names and status of changed files\n    --stat[=<width>[,<name-width>[,<count>]]]\n                          generate diffstat\n    --stat-width <width>  generate diffstat with a given width\n    --stat-name-width <width>\n                          generate diffstat with a given name width\n    --stat-graph-width <width>\n                          generate diffstat with a given graph width\n    --stat-count <count>  generate diffstat with limited lines\n    --[no-]compact-summary\n                          generate compact summary in diffstat\n    --binary              output a binary diff that can be applied\n    --[no-]full-index     show full pre- and post-image object names on the \"index\" lines\n    --[no-]color[=<when>] show colored diff\n    --ws-error-highlight <kind>\n                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff\n    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat\n    --[no-]abbrev[=<n>]   use <n> digits to display object names\n    --src-prefix <prefix> show the given source prefix instead of \"a/\"\n    --dst-prefix <prefix> show the given destination prefix instead of \"b/\"\n    --line-prefix <prefix>\n                          prepend an additional prefix to every line of output\n    --no-prefix           do not show any source or destination prefix\n    --default-prefix      use default prefixes a/ and b/\n    --inter-hunk-context <n>\n                          show context between diff hunks up to the specified number of lines\n    --output-indicator-new <char>\n                          specify the character to indicate a new line instead of '+'\n    --output-indicator-old <char>\n                          specify the character to indicate an old line instead of '-'\n    --output-indicator-context <char>\n                          specify the character to indicate a context instead of ' '\n\nDiff rename options\n    -B, --break-rewrites[=<n>[/<m>]]\n                          break complete rewrite changes into pairs of delete and create\n    -M, --find-renames[=<n>]\n                          detect renames\n    -D, --irreversible-delete\n                          omit the preimage for deletes\n    -C, --find-copies[=<n>]\n                          detect copies\n    --[no-]find-copies-harder\n                          use unmodified files as source to find copies\n    --no-renames          disable rename detection\n    --[no-]rename-empty   use empty blobs as rename source\n    --[no-]follow         continue listing the history of a file beyond renames\n    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit\n\nDiff algorithm options\n    --minimal             produce the smallest possible diff\n    -w, --ignore-all-space\n                          ignore whitespace when comparing lines\n    -b, --ignore-space-change\n                          ignore changes in amount of whitespace\n    --ignore-space-at-eol ignore changes in whitespace at EOL\n    --ignore-cr-at-eol    ignore carrier-return at the end of line\n    --ignore-blank-lines  ignore changes whose lines are all blank\n    -I, --[no-]ignore-matching-lines <regex>\n                          ignore changes whose all lines match <regex>\n    --[no-]indent-heuristic\n                          heuristic to shift diff hunk boundaries for easy reading\n    --patience            generate diff using the \"patience diff\" algorithm\n    --histogram           generate diff using the \"histogram diff\" algorithm\n    --diff-algorithm <algorithm>\n                          choose a diff algorithm\n    --anchored <text>     generate diff using the \"anchored diff\" algorithm\n    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words\n    --word-diff-regex <regex>\n                          use <regex> to decide what a word is\n    --color-words[=<regex>]\n                          equivalent to --word-diff=color --word-diff-regex=<regex>\n    --[no-]color-moved[=<mode>]\n                          moved lines of code are colored differently\n    --[no-]color-moved-ws <mode>\n                          how white spaces are ignored in --color-moved\n\nOther diff options\n    --[no-]relative[=<prefix>]\n                          when run from subdir, exclude changes outside and show relative paths\n    -a, --[no-]text       treat all files as text\n    -R                    swap two inputs, reverse the diff\n    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise\n    --[no-]quiet          disable all output of the program\n    --[no-]ext-diff       allow an external diff helper to be executed\n    --[no-]textconv       run external text conversion filters when comparing binary files\n    --ignore-submodules[=<when>]\n                          ignore changes to submodules in the diff generation\n    --submodule[=<format>]\n                          specify how differences in submodules are shown\n    --ita-invisible-in-index\n                          hide 'git add -N' entries from the index\n    --ita-visible-in-index\n                          treat 'git add -N' entries as real in the index\n    -S <string>           look for differences that change the number of occurrences of the specified string\n    -G <regex>            look for differences that change the number of occurrences of the specified regex\n    --pickaxe-all         show all changes in the changeset with -S or -G\n    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression\n    -O <file>             control the order in which files appear in the output\n    --rotate-to <path>    show the change in the specified path first\n    --skip-to <path>      skip the output to the specified path\n    --find-object <object-id>\n                          look for differences that change the number of occurrences of the specified object\n    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]\n                          select files by diff type\n    --max-depth <depth>   maximum tree depth to recurse\n    --output <file>       output to a specific file",
+        "GIT_RECENT_PATHS_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "GIT_TRACKED_STATE_UNAVAILABLE: fatal: not a git repository (or any of the parent directories): .git",
+        "GIT_WORKTREE_PATHS_UNAVAILABLE: warning: Not a git repository. Use --no-index to compare two paths outside a working tree\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u                    generate patch\n    -U, --unified[=<n>]   generate diffs with <n> lines context\n    -W, --[no-]function-context\n                          generate diffs with <n> lines context\n    --raw                 generate the diff in raw format\n    --patch-with-raw      synonym for '-p --raw'\n    --patch-with-stat     synonym for '-p --stat'\n    --numstat             machine friendly --stat\n    --shortstat           output only the last line of --stat\n    -X, --dirstat[=<param1>,<param2>...]\n                          output the distribution of relative amount of changes for each sub-directory\n    --cumulative          synonym for --dirstat=cumulative\n    --dirstat-by-file[=<param1>,<param2>...]\n                          synonym for --dirstat=files,<param1>,<param2>...\n    --check               warn if changes introduce conflict markers or whitespace errors\n    --summary             condensed summary such as creations, renames and mode changes\n    --name-only           show only names of changed files\n    --name-status         show only names and status of changed files\n    --stat[=<width>[,<name-width>[,<count>]]]\n                          generate diffstat\n    --stat-width <width>  generate diffstat with a given width\n    --stat-name-width <width>\n                          generate diffstat with a given name width\n    --stat-graph-width <width>\n                          generate diffstat with a given graph width\n    --stat-count <count>  generate diffstat with limited lines\n    --[no-]compact-summary\n                          generate compact summary in diffstat\n    --binary              output a binary diff that can be applied\n    --[no-]full-index     show full pre- and post-image object names on the \"index\" lines\n    --[no-]color[=<when>] show colored diff\n    --ws-error-highlight <kind>\n                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff\n    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat\n    --[no-]abbrev[=<n>]   use <n> digits to display object names\n    --src-prefix <prefix> show the given source prefix instead of \"a/\"\n    --dst-prefix <prefix> show the given destination prefix instead of \"b/\"\n    --line-prefix <prefix>\n                          prepend an additional prefix to every line of output\n    --no-prefix           do not show any source or destination prefix\n    --default-prefix      use default prefixes a/ and b/\n    --inter-hunk-context <n>\n                          show context between diff hunks up to the specified number of lines\n    --output-indicator-new <char>\n                          specify the character to indicate a new line instead of '+'\n    --output-indicator-old <char>\n                          specify the character to indicate an old line instead of '-'\n    --output-indicator-context <char>\n                          specify the character to indicate a context instead of ' '\n\nDiff rename options\n    -B, --break-rewrites[=<n>[/<m>]]\n                          break complete rewrite changes into pairs of delete and create\n    -M, --find-renames[=<n>]\n                          detect renames\n    -D, --irreversible-delete\n                          omit the preimage for deletes\n    -C, --find-copies[=<n>]\n                          detect copies\n    --[no-]find-copies-harder\n                          use unmodified files as source to find copies\n    --no-renames          disable rename detection\n    --[no-]rename-empty   use empty blobs as rename source\n    --[no-]follow         continue listing the history of a file beyond renames\n    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit\n\nDiff algorithm options\n    --minimal             produce the smallest possible diff\n    -w, --ignore-all-space\n                          ignore whitespace when comparing lines\n    -b, --ignore-space-change\n                          ignore changes in amount of whitespace\n    --ignore-space-at-eol ignore changes in whitespace at EOL\n    --ignore-cr-at-eol    ignore carrier-return at the end of line\n    --ignore-blank-lines  ignore changes whose lines are all blank\n    -I, --[no-]ignore-matching-lines <regex>\n                          ignore changes whose all lines match <regex>\n    --[no-]indent-heuristic\n                          heuristic to shift diff hunk boundaries for easy reading\n    --patience            generate diff using the \"patience diff\" algorithm\n    --histogram           generate diff using the \"histogram diff\" algorithm\n    --diff-algorithm <algorithm>\n                          choose a diff algorithm\n    --anchored <text>     generate diff using the \"anchored diff\" algorithm\n    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words\n    --word-diff-regex <regex>\n                          use <regex> to decide what a word is\n    --color-words[=<regex>]\n                          equivalent to --word-diff=color --word-diff-regex=<regex>\n    --[no-]color-moved[=<mode>]\n                          moved lines of code are colored differently\n    --[no-]color-moved-ws <mode>\n                          how white spaces are ignored in --color-moved\n\nOther diff options\n    --[no-]relative[=<prefix>]\n                          when run from subdir, exclude changes outside and show relative paths\n    -a, --[no-]text       treat all files as text\n    -R                    swap two inputs, reverse the diff\n    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise\n    --[no-]quiet          disable all output of the program\n    --[no-]ext-diff       allow an external diff helper to be executed\n    --[no-]textconv       run external text conversion filters when comparing binary files\n    --ignore-submodules[=<when>]\n                          ignore changes to submodules in the diff generation\n    --submodule[=<format>]\n                          specify how differences in submodules are shown\n    --ita-invisible-in-index\n                          hide 'git add -N' entries from the index\n    --ita-visible-in-index\n                          treat 'git add -N' entries as real in the index\n    -S <string>           look for differences that change the number of occurrences of the specified string\n    -G <regex>            look for differences that change the number of occurrences of the specified regex\n    --pickaxe-all         show all changes in the changeset with -S or -G\n    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression\n    -O <file>             control the order in which files appear in the output\n    --rotate-to <path>    show the change in the specified path first\n    --skip-to <path>      skip the output to the specified path\n    --find-object <object-id>\n                          look for differences that change the number of occurrences of the specified object\n    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]\n                          select files by diff type\n    --max-depth <depth>   maximum tree depth to recurse\n    --output <file>       output to a specific file",
+        "TARGET_REGISTRY_METADATA_MISSING: using one explicit root unit"
+      ],
+      "warnings": [],
+      "profile": "maintenance",
+      "allowed_operations": [],
+      "allowed_paths_by_repository": {},
+      "execution_authority": "FROZEN_PROPOSAL_REQUIRED",
+      "runtime_checkpoint": {
+        "status": "NOT_INSPECTED",
+        "reason": "local_fact_capture_only"
+      },
+      "queue_delta": {
+        "status": "NO_PREVIOUS_OBSERVATION",
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "plan_id": "beda4317864a293ecf850194b8bddcaeceb1e40cec4e8fecde277de7a6852bed",
+      "capture_binding": {
+        "runtime": {
+          "project_id": "esp-controller",
+          "program_id": "esp-controller-decomposition-program",
+          "refactor_program_id": "esp-controller-refactor-program",
+          "adapter": "generic",
+          "cluster_root": "/Users/forest/code/langGraph/esp_hi_controller",
+          "primary_repository_id": "esp-controller",
+          "repository_paths": {
+            "esp-controller": "/Users/forest/code/langGraph/esp_hi_controller"
+          },
+          "snapshot_namespace": "esp-controller",
+          "delivery_stage": {},
+          "project_inventory": {
+            "max_files": 32,
+            "candidate_paths": [
+              "AGENTS.md",
+              "README.md",
+              "CONTEXT.md",
+              "PROJECT_MAP.json",
+              "pubspec.yaml",
+              "docs/ARCHITECTURE.md",
+              "docs/PROTOCOL.md",
+              "pubspec.lock",
+              "docs/DEVELOPMENT.md",
+              "docs/DEVICE_INTAKE.md",
+              "docs/ACCEPTANCE.md",
+              "docs/VALIDATION.md",
+              "lib/main.dart",
+              "lib/domain/models.dart",
+              "lib/data/repositories/robot_repository.dart",
+              "lib/data/services/robot_client.dart",
+              "lib/data/services/voice_client.dart",
+              "lib/data/services/audio_capture.dart",
+              "lib/ui/controller.dart",
+              "lib/ui/dashboard.dart",
+              "test/data/protocol_test.dart",
+              "test/ui/controller_test.dart",
+              "test/ui/dashboard_test.dart",
+              "tool/mock_server.py"
+            ]
+          },
+          "primary_manifest": "pubspec.yaml"
+        },
+        "checkpoint_sha256": null,
+        "previous_queue_sha256": null,
+        "registry_sha256": "0ffecda2223c807b9c0abd2b70f9fca007dea18689d0460a1ab6e13ab43cff05",
+        "workspace_config_sha256": "93b75506a00f2f93db2c450f4fedb872692ba9254e9670ce6ac8cb501284cd61",
+        "profile": {
+          "required_files": [
+            "AGENTS.md",
+            "README.md",
+            "CONTEXT.md",
+            "PROJECT_MAP.json",
+            "pubspec.yaml",
+            "docs/ARCHITECTURE.md",
+            "docs/PROTOCOL.md"
+          ],
+          "candidate_paths": [
+            "pubspec.lock",
+            "docs/DEVELOPMENT.md",
+            "docs/DEVICE_INTAKE.md",
+            "docs/ACCEPTANCE.md",
+            "docs/VALIDATION.md",
+            "lib/main.dart",
+            "lib/domain/models.dart",
+            "lib/data/repositories/robot_repository.dart",
+            "lib/data/services/robot_client.dart",
+            "lib/data/services/voice_client.dart",
+            "lib/data/services/audio_capture.dart",
+            "lib/ui/controller.dart",
+            "lib/ui/dashboard.dart",
+            "test/data/protocol_test.dart",
+            "test/ui/controller_test.dart",
+            "test/ui/dashboard_test.dart",
+            "tool/mock_server.py"
+          ]
+        },
+        "profile_name": "maintenance",
+        "max_files": 32,
+        "requirement": null,
+        "source_snapshot_id": "4e2e33e09164a5906d785f784742b747fdf60a5241ee7bee5ecbbde1ffb532e7"
+      }
+    }
+  ],
+  "budget": {
+    "max_files_per_project_per_round": 32,
+    "shared_by_all_projections": true
+  },
+  "summary": {
+    "success": 0,
+    "partial": 0,
+    "blocked": 1
+  },
+  "exit_code": 2,
+  "plan_id": "e8029de482c24760e2e045a3b874336512f9cddea4a16b45b6ce86788c0a4902"
+}

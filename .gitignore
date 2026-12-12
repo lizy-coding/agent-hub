@@ -48,3 +48,6 @@ workspace/registry.json
 *.sqlite3.lock
 *.sqlite3.backups/
 *.token
+
+# Local bounded maintenance observations
+.maintenance/

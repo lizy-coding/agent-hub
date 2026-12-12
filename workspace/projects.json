@@ -2,7 +2,12 @@
   "default_project": "flutter-forge",
   "aliases": {
     "forge": "flutter-forge",
-    "flutterguard": "boundarylens"
+    "flutterguard": "boundarylens",
+    "esp_controller": "esp-controller",
+    "esp_hi_controller": "esp-controller",
+    "esp-hi-controller": "esp-controller",
+    "esp-hi-http": "esp-controller",
+    "esp_hi_http": "esp-controller"
   },
   "projects": {
     "gcode-core": {
@@ -13,6 +18,7 @@
       "workspace_config": "workspace/gcode-core.json",
       "agent_context": {
         "primary_manifest": "pubspec.yaml",
+        "seed_files": ["pubspec.yaml", "README.md", ".github/workflows/ci.yml"],
         "change_prefixes": [
           "lib/",
           "example/lib/",
@@ -37,7 +43,14 @@
             "example/android/app/src/main/AndroidManifest.xml",
             "example/android/app/build.gradle.kts",
             "lib/src/rendering/gpu_toolpath_layer.dart",
-            "lib/src/rendering/toolpath_geometry.dart"
+            "lib/src/rendering/toolpath_geometry.dart",
+            "lib/gcode_time.dart",
+            "lib/src/services/gcode_time_api.dart",
+            "lib/src/services/gcode_time_estimator.dart",
+            "lib/src/application/gcode_readline_pipeline.dart",
+            "example/lib/src/gcode_session_controller.dart",
+            "test/gcode_time_public_api_test.dart",
+            "test/application/gcode_pipeline_lifecycle_test.dart"
           ]
         }
       }
@@ -50,6 +63,7 @@
       "workspace_config": "workspace/config.json",
       "agent_context": {
         "primary_manifest": "apps/flutter_forge/pubspec.yaml",
+        "seed_files": ["apps/flutter_forge/pubspec.yaml", "AI_PROJECT_CONTEXT.md", "docs/DEVELOPMENT.md"],
         "change_prefixes": [
           "apps/flutter_forge/lib/modules/platform/usb_network/",
           "packages/usb_network_bridge/",
@@ -59,7 +73,13 @@
           "apps/flutter_forge/lib/shared/",
           "apps/flutter_forge/lib/modules/platform/bluetooth_ble/",
           "tool/agent_indexes/",
-          ".github/"
+          ".github/",
+          "packages/flutter_biometric/",
+          "packages/bluetooth_system_bridge/",
+          "packages/forge_notification_bridge/",
+          "apps/flutter_forge/lib/modules/platform/biometric_auth/",
+          "apps/flutter_forge/lib/modules/platform/system_notification/",
+          "apps/flutter_forge/windows/runner/desktop_window_host.cpp"
         ],
         "ownership": "flutter_app_and_generator_owned_contracts"
       },
@@ -166,14 +186,14 @@
             "web": "web"
           },
           "environment": {
-            "FLUTTER_VERSION": "3.47.2",
+            "FLUTTER_VERSION": "3.50.0",
             "NODE_VERSION": "24"
           }
         },
         "provenance_policy": {
           "schema": "flutter_forge.release_manifest.v1",
           "toolchain": {
-            "flutter": "3.47.2",
+            "flutter": "3.50.0",
             "node": "24"
           },
           "workflow_name": "Release installers",
@@ -192,6 +212,13 @@
             "tool/release_metadata.js"
           ],
           "candidate_paths": [
+            "CONTEXT.md",
+            "packages/flutter_biometric/AI_ANALYSIS.md",
+            "packages/bluetooth_system_bridge/AI_ANALYSIS.md",
+            "packages/forge_notification_bridge/AI_ANALYSIS.md",
+            "apps/flutter_forge/lib/modules/platform/biometric_auth/AI_ANALYSIS.md",
+            "apps/flutter_forge/lib/modules/platform/system_notification/AI_ANALYSIS.md",
+            "docs/adr/0021-windows-standard-system-frame.md",
             "packages/file_picker_bridge/AI_ANALYSIS.md",
             "packages/flutter_ioc_core/AI_ANALYSIS.md",
             "packages/desktop_multi_window/AI_ANALYSIS.md",
@@ -306,6 +333,130 @@
         }
       },
       "display_name": "BoundaryLens"
+    },
+    "esp-controller": {
+      "adapter": "generic",
+      "program_id": "esp-controller-decomposition-program",
+      "refactor_program_id": "esp-controller-refactor-program",
+      "snapshot_namespace": "esp-controller",
+      "workspace_config": "workspace/esp-controller.json",
+      "release": {
+        "github_repo": "lizy-coding/esp_hi_http",
+        "tag_prefix": "v",
+        "artifact_root": "release",
+        "default_prerelease": true
+      },
+      "display_name": "瓦力实验室 · ESP-Hi HTTP",
+      "agent_context": {
+        "primary_manifest": "apps/esp_hi_http_app/pubspec.yaml",
+        "seed_files": ["apps/esp_hi_http_app/pubspec.yaml", "PROJECT_MAP.json", "docs/DEVELOPMENT.md"],
+        "change_prefixes": [
+          "apps/esp_hi_http_app/",
+          "packages/robot_control/",
+          "packages/esp_hi_http/",
+          "tools/",
+          "docs/ARCHITECTURE.md",
+          "docs/PACKAGES.md",
+          "docs/PROTOCOL.md",
+          "docs/DEVELOPMENT.md",
+          "docs/ACCEPTANCE.md",
+          "docs/adr/",
+          "PROJECT_MAP.json",
+          "AGENTS.md",
+          "README.md",
+          "CONTEXT.md",
+          "pubspec.yaml",
+          "pubspec.lock"
+        ],
+        "ownership": "independent_robot_http_control_workspace_no_forge_integration"
+      },
+      "project_inventory": {
+        "max_files": 64,
+        "candidate_paths": [
+          "AGENTS.md",
+          "README.md",
+          "CONTEXT.md",
+          "PROJECT_MAP.json",
+          "pubspec.yaml",
+          "pubspec.lock",
+          "apps/esp_hi_http_app/pubspec.yaml",
+          "packages/robot_control/pubspec.yaml",
+          "packages/esp_hi_http/pubspec.yaml",
+          "docs/ARCHITECTURE.md",
+          "docs/PROTOCOL.md",
+          "docs/PACKAGES.md",
+          "docs/DEVELOPMENT.md",
+          "docs/DEVICE_INTAKE.md",
+          "docs/ACCEPTANCE.md",
+          "docs/VALIDATION_MIGRATION-20261103.md",
+          "docs/adr/0001-control-runtime-migration-scope.md",
+          "apps/esp_hi_http_app/lib/main.dart",
+          "apps/esp_hi_http_app/lib/bootstrap/create_control_view_model.dart",
+          "apps/esp_hi_http_app/lib/features/control/control_screen.dart",
+          "apps/esp_hi_http_app/lib/features/control/control_view_model.dart",
+          "apps/esp_hi_http_app/lib/features/control/control_presentation.dart",
+          "packages/robot_control/lib/robot_control.dart",
+          "packages/robot_control/lib/src/control_session.dart",
+          "packages/robot_control/lib/src/control_models.dart",
+          "packages/robot_control/lib/src/motion_port.dart",
+          "packages/esp_hi_http/lib/esp_hi_http.dart",
+          "packages/esp_hi_http/lib/src/esp_hi_endpoint.dart",
+          "packages/esp_hi_http/lib/src/esp_hi_http_adapter.dart",
+          "packages/esp_hi_http/docs/PROTOCOL.md",
+          "packages/robot_control/test/control_session_test.dart",
+          "packages/esp_hi_http/test/esp_hi_http_adapter_test.dart",
+          "packages/esp_hi_http/test/http_control_session_test.dart",
+          "apps/esp_hi_http_app/test/features/control/control_view_model_test.dart",
+          "apps/esp_hi_http_app/test/features/control/control_screen_test.dart",
+          "tools/workspace.py",
+          "tools/control_simulator.py"
+        ]
+      },
+      "sync_profiles": {
+        "maintenance": {
+          "required_files": [
+            "AGENTS.md",
+            "README.md",
+            "CONTEXT.md",
+            "PROJECT_MAP.json",
+            "pubspec.yaml",
+            "pubspec.lock",
+            "apps/esp_hi_http_app/pubspec.yaml",
+            "packages/robot_control/pubspec.yaml",
+            "packages/esp_hi_http/pubspec.yaml",
+            "docs/ARCHITECTURE.md",
+            "docs/PROTOCOL.md"
+          ],
+          "candidate_paths": [
+            "docs/PACKAGES.md",
+            "docs/DEVELOPMENT.md",
+            "docs/DEVICE_INTAKE.md",
+            "docs/ACCEPTANCE.md",
+            "docs/VALIDATION_MIGRATION-20261103.md",
+            "docs/adr/0001-control-runtime-migration-scope.md",
+            "apps/esp_hi_http_app/lib/main.dart",
+            "apps/esp_hi_http_app/lib/bootstrap/create_control_view_model.dart",
+            "apps/esp_hi_http_app/lib/features/control/control_screen.dart",
+            "apps/esp_hi_http_app/lib/features/control/control_view_model.dart",
+            "apps/esp_hi_http_app/lib/features/control/control_presentation.dart",
+            "packages/robot_control/lib/robot_control.dart",
+            "packages/robot_control/lib/src/control_session.dart",
+            "packages/robot_control/lib/src/control_models.dart",
+            "packages/robot_control/lib/src/motion_port.dart",
+            "packages/esp_hi_http/lib/esp_hi_http.dart",
+            "packages/esp_hi_http/lib/src/esp_hi_endpoint.dart",
+            "packages/esp_hi_http/lib/src/esp_hi_http_adapter.dart",
+            "packages/esp_hi_http/docs/PROTOCOL.md",
+            "packages/robot_control/test/control_session_test.dart",
+            "packages/esp_hi_http/test/esp_hi_http_adapter_test.dart",
+            "packages/esp_hi_http/test/http_control_session_test.dart",
+            "apps/esp_hi_http_app/test/features/control/control_view_model_test.dart",
+            "apps/esp_hi_http_app/test/features/control/control_screen_test.dart",
+            "tools/workspace.py",
+            "tools/control_simulator.py"
+          ]
+        }
+      }
     }
   }
 }

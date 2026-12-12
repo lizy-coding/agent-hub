@@ -10,9 +10,12 @@ from pathlib import Path
 
 from agent_hub.projects.agent_context import _refresh_project, _validate_output, _write_snapshot, _workspace_config
 from agent_hub.projects.decomposition_config import AGENT_HUB_ROOT, DEFAULT_REGISTRY, load_decomposition_project
+from agent_hub.projects.maintenance_inspection import (
+    ARTIFACT_ROOT, comparison_status, evidence, next_step, project_delta, summary_row,
+)
 from agent_hub.projects.registry_check import check_project_registry
 
-DEFAULT_OUTPUT = AGENT_HUB_ROOT / 'workspace' / 'sync-plan.json'
+HISTORICAL_SNAPSHOTS = {AGENT_HUB_ROOT / 'workspace' / name for name in ('sync-plan.json', 'agent-context.json')}
 
 
 def digest(value) -> str:
@@ -126,7 +129,8 @@ def exit_code(plan: dict) -> int:
 
 def build_sync_plan(project_ids: list[str] | None = None, *, registry_path: Path | None = None,
                     max_files: int = 64, profile: str = 'maintenance', requirement: str | None = None,
-                    output_path: Path | None = None, previous: dict | None = None, checkpoint_paths: dict[str, Path] | None = None) -> dict:
+                    output_path: Path | None = None, previous: dict | None = None, checkpoint_paths: dict[str, Path] | None = None,
+                    persist_default: bool = False) -> dict:
     if type(max_files) is not int or not 1 <= max_files <= 64:
         raise ValueError('max_files must be an integer between 1 and 64')
     if requirement is not None and (not isinstance(requirement, str) or not requirement.strip()):
@@ -142,16 +146,54 @@ def build_sync_plan(project_ids: list[str] | None = None, *, registry_path: Path
     ids = list(dict.fromkeys(aliases.get(p, p) if isinstance(aliases.get(p, p), str) else p for p in (project_ids if project_ids is not None else entries)))
     errors = [e for e in check['errors'] if e['project_id'] is None]
     project_errors = {p: [e['reason'] for e in check['errors'] if e['project_id'] == p] for p in ids}
+    scope = {
+        'kind': 'registry' if project_ids is None else 'project-diagnostic',
+        'version': 1,
+        'registry': str(path),
+        'project_ids': sorted(ids),
+        'profile': profile,
+        'max_files_per_project': max_files,
+        'requirement': requirement,
+        'checkpoints': {key: str(Path(value).expanduser().resolve()) for key, value in (checkpoint_paths or {}).items()},
+    }
+    default_output = persist_default and output_path is None
+    if default_output:
+        output_path = ARTIFACT_ROOT / scope['kind'] / f'{digest(scope)}.json'
     if output_path is not None:
         output_path = Path(output_path).expanduser().resolve()
         if any(output_path == Path(file).expanduser().resolve() for file in (checkpoint_paths or {}).values()):
             raise ValueError('sync output must not overwrite an execution checkpoint')
         # Protect every readable config/runtime, including unselected projects.
         _validate_output(output_path, path, payload)
+        if output_path in HISTORICAL_SNAPSHOTS:
+            raise ValueError('sync output must preserve historical snapshots; choose another --output')
+        registry_baselines = ARTIFACT_ROOT.resolve() / 'registry'
+        if scope['kind'] != 'registry' and registry_baselines in output_path.parents:
+            raise ValueError('a project diagnostic cannot write to the registry baseline directory')
+        if output_path.is_file():
+            try:
+                existing = json.loads(output_path.read_text(encoding='utf-8'))
+            except ValueError:
+                if default_output:
+                    raise
+                existing = None
+            existing_scope = existing.get('inspection_scope') if isinstance(existing, dict) else None
+            if existing_scope is not None and existing_scope != scope:
+                raise ValueError('output holds an observation with another scope; choose another --output')
+            if scope['kind'] != 'registry' and isinstance(existing, dict) and existing_scope is None:
+                old_ids = {project.get('project_id') for project in (existing.get('projects') or []) if isinstance(project, dict)}
+                if old_ids and old_ids != set(ids):
+                    raise ValueError('a project diagnostic cannot replace a snapshot of other projects')
+            if default_output and previous is None:
+                previous = existing
     if previous is not None and (not isinstance(previous, dict) or previous.get('schema_version') != 'sync-plan.v1' or not isinstance(previous.get('projects'), list)):
         raise ValueError('previous must be a sync-plan.v1 observation')
+    comparison = comparison_status(scope, previous)
     results = []
-    prior_projects = {p['project_id']:p for p in (previous or {}).get('projects', []) if isinstance(p, dict) and 'project_id' in p}
+    prior_projects = {
+        p['project_id']: p for p in (previous or {}).get('projects', [])
+        if comparison == 'COMPARED' and isinstance(p, dict) and isinstance(p.get('project_id'), str)
+    }
     for project_id in ids:
         entry = entries.get(project_id)
         if errors or project_errors[project_id] or not isinstance(entry, dict):
@@ -175,10 +217,12 @@ def build_sync_plan(project_ids: list[str] | None = None, *, registry_path: Path
             result = {**observation, 'capture_status': observation['status'], **outcome, 'profile': profile,
                       'allowed_operations': [], 'allowed_paths_by_repository': {}, 'execution_authority': 'FROZEN_PROPOSAL_REQUIRED',
                       'runtime_checkpoint': {'status': 'NOT_INSPECTED', 'reason': 'local_fact_capture_only'}}
-            facts = result.get('project_facts', {})
-            old = prior_projects.get(project_id)
-            old_queue = ((old.get('project_facts') or {}).get('project_work_queue') or {}).get('tasks') if old else None
-            result['queue_delta'] = queue_delta(facts.get('project_work_queue', {}).get('tasks', []), old_queue)
+            result['inspection_selection'] = {
+                'repository_root': result['repository_root'],
+                'policy': policy,
+                'change_prefixes': (entry.get('agent_context') or {}).get('change_prefixes', []),
+                'primary_manifest': project_config.primary_manifest,
+            }
             checkpoint = (checkpoint_paths or {}).get(project_id)
             if checkpoint is not None:
                 result['runtime_checkpoint'] = inspect_checkpoint(checkpoint, project_id, entry)
@@ -186,7 +230,6 @@ def build_sync_plan(project_ids: list[str] | None = None, *, registry_path: Path
                     result['status'] = 'BLOCKED'
                     result['blockers'].append('CHECKPOINT_IDENTITY_MISMATCH')
             binding = {'runtime': project_config.graph_input(), 'checkpoint_sha256': result['runtime_checkpoint'].get('sha256'),
-                       'previous_queue_sha256': digest(old_queue) if old_queue is not None else None,
                        'registry_sha256': hashlib.sha256(registry_bytes).hexdigest(),
                        'workspace_config_sha256': hashlib.sha256(config_bytes).hexdigest(),
                        'profile': policy, 'profile_name': profile, 'max_files': max_files, 'requirement': requirement,
@@ -196,7 +239,27 @@ def build_sync_plan(project_ids: list[str] | None = None, *, registry_path: Path
             results.append(result)
         except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
             results.append({'project_id': project_id, 'status': 'BLOCKED', 'blockers': [str(error)], 'gaps': [], 'warnings': [], 'acceptance': False})
-    plan = {'schema_version': 'sync-plan.v1', 'generated_at': datetime.now(UTC).isoformat(), 'mode': 'PLAN_ONLY',
+    generated_at = datetime.now(UTC).isoformat()
+    for result in results:
+        result['profile'] = profile
+        result['captured_at'] = generated_at
+        result['inspection_evidence'] = evidence(result)
+        old = prior_projects.get(result['project_id'])
+        result['inspection_delta'] = project_delta(result, old, comparison)
+        current_queue = result.get('project_facts', {}).get('project_work_queue', {}).get('tasks', [])
+        old_queue = None
+        if result['inspection_delta']['status'] == 'COMPARED':
+            old_queue = old.get('project_facts', {}).get('project_work_queue', {}).get('tasks')
+        result['queue_delta'] = queue_delta(current_queue, old_queue)
+        if result['inspection_delta']['status'] == 'INCOMPARABLE':
+            result['queue_delta']['status'] = 'INCOMPARABLE'
+        result['next_step'] = next_step(result)
+    plan = {'schema_version': 'sync-plan.v1', 'generated_at': generated_at, 'mode': 'PLAN_ONLY',
+            'inspection_scope': scope,
+            'comparison': {'status': comparison, 'previous_generated_at': (previous or {}).get('generated_at'),
+                           'previous_scope': (previous or {}).get('inspection_scope')},
+            'project_summary': [summary_row(project, generated_at) for project in results],
+            'output': str(output_path) if output_path is not None else None,
             'acceptance': False, 'allowed_operations': [], 'allowed_paths_by_repository': {},
             'execution_authority': 'FROZEN_PROPOSAL_REQUIRED', 'read_only_business_repositories': True,
             'no_walk': True, 'registry_check': check, 'errors': errors, 'projects': results,
@@ -204,7 +267,7 @@ def build_sync_plan(project_ids: list[str] | None = None, *, registry_path: Path
             'summary': {kind.lower():sum(p['status'] == kind for p in results) for kind in ('SUCCESS', 'PARTIAL', 'BLOCKED')}}
     plan['exit_code'] = exit_code(plan)
     plan['plan_id'] = digest({'registry_sha256': hashlib.sha256(registry_bytes).hexdigest(),
-                              'profile':profile, 'max_files':max_files, 'requirement':requirement,
+                              'inspection_scope': scope,
                               'projects':[p.get('plan_id') or {'project_id':p['project_id'], 'blockers':p['blockers']} for p in results]})
     if output_path is not None:
         _write_snapshot(output_path, plan)

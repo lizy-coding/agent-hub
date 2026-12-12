@@ -34,17 +34,17 @@ def main() -> int:
     parser.add_argument("--max-concurrent", type=int, default=None, help="Max concurrent sub-agent workers for dispatch-run (1-8).")
     parser.add_argument("--project", help="Registered decomposition project id (default: registry default_project).")
     parser.add_argument("--max-files", type=int, default=64, help="Shared per-project content evidence budget for the whole sync round (1-64).")
-    parser.add_argument("--output", type=Path, help="Hub snapshot output for agent-context.")
+    parser.add_argument("--output", type=Path, help="Explicit sync-plan JSON artifact path.")
     parser.add_argument("--requirement", help="Task requirement for bounded agent-context retrieval.")
     parser.add_argument("--profile", default="maintenance", help="Registered sync profile or explicit maintenance-test profile.")
-    parser.add_argument("--previous", type=Path, help="Prior sync plan for a read-only queue delta.")
+    parser.add_argument("--previous", type=Path, help="Prior sync plan for scoped fact and queue comparison.")
     parser.add_argument("--checkpoint", type=Path, help="Explicit local checkpoint to inspect without recovering or reconciling it; requires --project.")
     args = parser.parse_args()
     if args.command == "maintenance-test":
         from agent_hub.validation.profiles import run_profile
         return run_profile(args.profile)
     if args.command in {"sync-plan", "agent-context"}:
-        from agent_hub.projects.sync_plan import DEFAULT_OUTPUT, build_sync_plan
+        from agent_hub.projects.sync_plan import build_sync_plan
         try:
             if args.checkpoint and not args.project:
                 raise ValueError("--checkpoint requires --project")
@@ -53,16 +53,16 @@ def main() -> int:
             previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else None
             result = build_sync_plan([args.project] if args.project else None,
                                      max_files=args.max_files, profile=args.profile,
-                                     requirement=args.requirement, output_path=args.output or DEFAULT_OUTPUT,
+                                     requirement=args.requirement, output_path=args.output, persist_default=True,
                                      previous=previous, checkpoint_paths=checkpoints)
         except (OSError, ValueError, KeyError, TypeError) as error:
             print(f"SYNC_ERROR: {error}", file=sys.stderr)
             return 2
         print(json.dumps({"schema_version": result["schema_version"], "plan_id": result["plan_id"],
                           "summary": result["summary"], "exit_code": result["exit_code"],
-                          "projects": [{"project_id": p["project_id"], "status": p["status"],
-                                        "blockers": p.get("blockers", []), "gaps": len(p.get("gaps", []))}
-                                       for p in result["projects"]]}, ensure_ascii=False, indent=2))
+                          "output": result["output"], "scope": result["inspection_scope"],
+                          "comparison": result["comparison"]["status"],
+                          "projects": result["project_summary"]}, ensure_ascii=False, indent=2))
         return result["exit_code"]
     from agent_hub.gateway.refactor_run import refactor_run
     from agent_hub.gateway.refactor_decide import refactor_decide

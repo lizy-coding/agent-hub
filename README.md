@@ -227,6 +227,8 @@ attempt 和输出树。必需检查缺失、失败或输出树变化时不得集
 
 未知 adapter 会在项目配置加载阶段失败；Worker 使用冻结任务携带的 `repository_paths`，不会回退到默认项目仓库。
 
+`esp-controller` 通过 `workspace/esp-controller.json` 以独立、只读 `generic` 基线接入。当前目录为 `esp_hi_http`，应用包名为 `esp_hi_http_app`，显示名为「瓦力实验室 · ESP-Hi HTTP」；`esp-hi-http`、`esp_hi_http` 及旧名查询别名均解析到稳定 ID `esp-controller`。它不成为 Forge 的依赖或运行时参考仓库。更名只更新映射与别名，保留 project/repository ID 和 snapshot namespace。定点入口：`./agent agent-context --project esp-hi-http --max-files 64 --output /private/tmp/esp-controller-sync-plan.json`；主版本取应用 manifest，显式捕获三个活动 workspace 成员。当前已有 Git，但单仓多包迁移仍未提交，按工作树与文件指纹解释快照，不继承旧工程的硬件验收。需求/层间依赖以该项目 `PROJECT_MAP.json` 为准；归档不进入活动采样，接入不创建新的领域 Graph。
+
 ### 6.3 `.env.local`
 
 本地运行参数：Worker endpoint、Codex profile 等（该文件含密钥，请勿提交；必要时提供 `.env.local.example`）。可通过环境变量覆盖，例如 `AGENT_HUB_CODE_WORKER_ENDPOINT`、`AGENT_HUB_CONFIG`。
@@ -263,7 +265,7 @@ python -m unittest discover -s tests
 ### 统一事实同步与验证
 
 ```bash
-./agent sync-plan --output workspace/sync-plan.json
+./agent sync-plan
 ./agent sync-plan --project forge --profile maintenance --max-files 64 --output /private/tmp/forge-plan.json
 ./agent sync-plan --project forge --previous /private/tmp/forge-plan.json --output /private/tmp/forge-plan-next.json
 ./agent maintenance-test --profile maintenance

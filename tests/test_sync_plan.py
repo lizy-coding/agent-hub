@@ -180,3 +180,70 @@ class SyncPlanTest(unittest.TestCase):
         with self.f.guarded():plan=self.run_plan(max_files=8)
         self.assertEqual(plan['projects'][0]['status'],'PARTIAL')
         self.assertIn('QUEUE_INVALID',str(plan['projects'][0]['gaps']))
+
+    def test_registry_baseline_and_diagnostic_are_isolated(self):
+        artifacts = self.f.root / 'artifacts'
+        with self.f.guarded(), patch('agent_hub.projects.sync_plan.ARTIFACT_ROOT', artifacts):
+            options = dict(registry_path=self.f.project_registry, persist_default=True, max_files=8)
+            baseline = build_sync_plan(**options)
+            baseline_path = Path(baseline['output'])
+            original = baseline_path.read_bytes()
+            diagnostic = build_sync_plan(['fixture'], previous=baseline, **options)
+            self.assertNotEqual(diagnostic['output'], str(baseline_path))
+            self.assertEqual(diagnostic['projects'][0]['inspection_delta']['status'], 'INCOMPARABLE')
+            with self.assertRaisesRegex(ValueError, 'baseline directory'):
+                self.run_plan(output_path=baseline_path, max_files=8)
+            exported = self.f.root / 'export.json'
+            build_sync_plan(output_path=exported, **options)
+            with self.assertRaisesRegex(ValueError, 'another scope'):
+                self.run_plan(output_path=exported, max_files=8)
+            self.assertEqual(baseline_path.read_bytes(), original)
+            rerun = build_sync_plan(**options)
+        self.assertEqual(baseline['plan_id'], rerun['plan_id'])
+        self.assertEqual(rerun['projects'][0]['inspection_delta']['changed_fields'], [])
+        self.assertEqual(rerun['projects'][0]['inspection_delta']['files']['content_changed'], [])
+
+    def test_only_changed_checkout_has_observation_differences(self):
+        second = fixtures.AgentContextTest()
+        second.setUp()
+        self.addCleanup(second.doCleanups)
+        registry = json.loads(self.f.project_registry.read_text())
+        entry = dict(registry['projects']['fixture'], workspace_config=str(second.workspace_config))
+        registry['projects']['second'] = entry
+        self.f.project_registry.write_text(json.dumps(registry))
+        with self.f.guarded():
+            first = build_sync_plan(registry_path=self.f.project_registry, max_files=8)
+            (second.repo / 'lib/parser.dart').write_text('class Parser { int parse() => 42; }')
+            last = build_sync_plan(registry_path=self.f.project_registry, max_files=8, previous=first)
+        self.assertEqual(last['comparison']['status'], 'COMPARED')
+        unchanged, changed = [project['inspection_delta'] for project in last['projects']]
+        self.assertEqual(unchanged['changed_fields'], [])
+        self.assertEqual(unchanged['files']['content_changed'], [])
+        self.assertEqual(changed['files']['content_changed'], ['lib/parser.dart'])
+        self.assertEqual(changed['previous_source_status'], 'SAME_SHA_DIFFERENT_OBSERVATION')
+
+    def test_profile_budget_and_legacy_report_are_incomparable(self):
+        registry = json.loads(self.f.project_registry.read_text())
+        profiles = registry['projects']['fixture']['sync_profiles']
+        profiles['alternate'] = profiles['maintenance']
+        self.f.project_registry.write_text(json.dumps(registry))
+        with self.f.guarded():
+            first = self.run_plan(max_files=8)
+            for overrides in ({'profile': 'alternate', 'max_files': 8}, {'max_files': 9}):
+                result = self.run_plan(previous=first, **overrides)
+                self.assertEqual(result['comparison']['status'], 'INCOMPARABLE')
+                self.assertEqual(result['projects'][0]['queue_delta']['status'], 'INCOMPARABLE')
+            del first['inspection_scope']
+            legacy = self.run_plan(previous=first, max_files=8)
+        self.assertEqual(legacy['comparison']['status'], 'INCOMPARABLE')
+        observed = legacy['projects'][0]['inspection_evidence']
+        self.assertEqual(observed['software_tests']['status'], 'NOT_RUN')
+        self.assertEqual(observed['ci_release']['status'], 'NOT_VERIFIED')
+        self.assertTrue(observed['source_observation']['dirty'])
+
+    def test_missing_optional_input_is_partial(self):
+        self.policy(['pubspec.yaml'], ['missing.dart'])
+        with self.f.guarded():
+            plan = self.run_plan(max_files=8)
+        self.assertEqual(plan['exit_code'], 1)
+        self.assertIn('MISSING_OR_DELETED: missing.dart', plan['projects'][0]['gaps'])

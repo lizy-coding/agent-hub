@@ -334,7 +334,9 @@ def _refresh_project(project_id: str, entry: dict, registry_path: Path, max_file
         return {'project_id': project_id, 'repository_id': project.primary_repository_id,
                 'repository_root': str(root), 'status': 'CONTEXT_REFRESH_FAILED', 'version': None,
                 'source_sha': git_results['source_sha'].strip() or None, 'source_snapshot_id': None,
-                'required_files': required, 'selected_files': [], 'unknowns': ['REQUIRED_ROOT_GUIDE_NOT_OBSERVED'],
+                'branch': git_results['branch'].strip() or None,
+                'workspace_dirty_paths': sorted(set(_names(git_results['worktree_paths']) + _names(git_results['index_paths']))),
+                'required_files': required, 'selected_files': [], 'unknowns': [*unknowns, 'REQUIRED_ROOT_GUIDE_NOT_OBSERVED'],
                 'project_facts': {}, 'acceptance': False, 'metrics': {'inspected_files': 0, 'selected_files': 0, 'max_files': max_files, 'no_walk': True}}
     recent = _names(git_results["recent_paths"])
     worktree = _names(git_results["worktree_paths"])

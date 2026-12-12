@@ -1,0 +1,21 @@
+{
+  "workspace_root": "../../langGraph/esp_hi_http",
+  "allowed_paths": [
+    "../../langGraph/esp_hi_http"
+  ],
+  "registry_path": "../../workspace-bootstrap.json",
+  "registry_storage_path": "esp-controller-registry.json",
+  "runtime": {
+    "environment": "LOCAL",
+    "primary_repository_id": "esp-controller",
+    "repositories": {
+      "esp-controller": {
+        "runtime_path": "../../langGraph/esp_hi_http",
+        "role": "PRIMARY",
+        "managed": true,
+        "writable": false,
+        "source_type": "LOCAL_PATH"
+      }
+    }
+  }
+}
